@@ -8,13 +8,18 @@
     ],
     "redirects": [
       {
-        "source": "/sales",
-        "destination": "/brand/sales/",
+        "source": "/sales/veehive-flyer-A4.pdf",
+        "destination": "/brand/sales/veehive-flyer-A4.pdf",
         "type": 301
       },
       {
-        "source": "/sales/:rest*",
-        "destination": "/brand/sales/:rest*",
+        "source": "/sales",
+        "destination": "/brand/#sales",
+        "type": 301
+      },
+      {
+        "source": "/brand/sales",
+        "destination": "/brand/#sales",
         "type": 301
       },
       {

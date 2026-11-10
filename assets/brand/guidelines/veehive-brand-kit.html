@@ -394,11 +394,42 @@ section[hidden]{display:none}
   color: var(--fg); font-size: 22px; line-height: 1; cursor: pointer; }
 .vhlb-x:hover { border-color: var(--fg-3); }
 @media (max-width: 700px) { .vhlb { padding: 14px; } .vhlb-in img { max-height: 74vh; } }
+
+/* --- SALES KIT TAB -------------------------------------------------
+   Folded in from the standalone /sales/ page. The pitch lines, download
+   chips and section headers reuse this kit's own .say / .cp / .dl /
+   .sec-h / .tw vocabulary, so there is nothing to keep in sync. Only
+   the pieces that had no equivalent here are new, and every one of them
+   carries an sk- prefix: a bare .card or .head in 150KB of rules above
+   is exactly how the .lb collision happened. */
+.sk-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:12px}
+.sk-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:12px}
+.sk-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 18px;min-width:0}
+.sk-card h3{font-family:var(--display);font-weight:800;font-size:15px}
+.sk-note{color:var(--fg-3);font-size:13.5px;margin-top:5px;line-height:1.55}
+.sk-cs{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.sk-who{font-family:var(--display);font-weight:800;font-size:16px}
+.sk-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.sk-head{font-size:14.5px;color:var(--fg);line-height:1.5}
+.sk-out{font-size:13.5px;color:var(--fg-2);line-height:1.55}
+.sk-pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-top:3px}
+.sk-faq{border-top:1px solid var(--line-soft);padding:14px 0}
+.sk-faq:first-child{border-top:0}
+.sk-q{font-weight:600;font-size:15px}
+.sk-a{color:var(--fg-2);font-size:14px;line-height:1.6;margin-top:5px}
+.sk-gap{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 18px}
+.sk-gap h3{font-family:var(--display);font-weight:800;font-size:15px;margin-bottom:8px}
+.sk-gap ul{margin:0;padding-left:18px;color:var(--fg-2);font-size:14px;line-height:1.7}
+.sk-apps{margin-top:12px}
+.sk-apps table{border-collapse:collapse;width:100%}
+.sk-apps td{padding:9px 14px 9px 0;border-top:1px solid var(--line-soft);vertical-align:top;font-size:14.5px}
+.sk-apps tr:first-child td{border-top:0}
+.sk-apps td.sk-p{font-weight:600;white-space:nowrap}
 </style>
 <div class="wrap">
 
-<nav class="vh-nav"><a href="https://veehive.ai/brand/" aria-current="page">Brand kit</a><a href="https://veehive.ai/brand/system/">Design system</a><a href="https://veehive.ai/brand/sales/">Sales kit</a><button class="vh-url" type="button" data-url="veehive.ai/brand/" title="Copy this page's link">veehive.ai/brand/</button></nav>
-<div class="tabs" role="tablist" aria-label="Brand kit sections"><button type="button" role="tab" data-tab="foundation" aria-selected="false">Foundation</button><button type="button" role="tab" data-tab="logo" aria-selected="false">Logo</button><button type="button" role="tab" data-tab="colour" aria-selected="false">Colour &amp; type</button><button type="button" role="tab" data-tab="motion" aria-selected="false">Motion &amp; bees</button><button type="button" role="tab" data-tab="applications" aria-selected="false">Applications</button><button type="button" role="tab" data-tab="rules" aria-selected="false">Rules &amp; files</button></div>
+<nav class="vh-nav"><a href="https://veehive.ai/brand/" aria-current="page">Brand kit</a><a href="https://veehive.ai/brand/system/">Design system</a><button class="vh-url" type="button" data-url="veehive.ai/brand/" title="Copy this page's link">veehive.ai/brand/</button></nav>
+<div class="tabs" role="tablist" aria-label="Brand kit sections"><button type="button" role="tab" data-tab="foundation" aria-selected="false">Foundation</button><button type="button" role="tab" data-tab="logo" aria-selected="false">Logo</button><button type="button" role="tab" data-tab="colour" aria-selected="false">Colour &amp; type</button><button type="button" role="tab" data-tab="motion" aria-selected="false">Motion &amp; bees</button><button type="button" role="tab" data-tab="applications" aria-selected="false">Applications</button><button type="button" role="tab" data-tab="rules" aria-selected="false">Rules &amp; files</button><button type="button" role="tab" data-tab="sales" aria-selected="false">Sales kit</button></div>
 
 <header>
   <img class="hdr-mark" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIxIiBoZWlnaHQ9IjEzMCIgdmlld0JveD0iMCAwIDEyMSAxMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik00NC40Mjk4IDQuOTIyOTRDNDMuNTMyMyA1LjI4NDg0IDQzLjA4MzUgNS40NjU4IDQyLjc5NjQgNS44MjY1MkM0Mi41MDkyIDYuMTg3MjQgNDIuNDMzNCA2LjY2NTMxIDQyLjI4MTggNy42MjE0NUw0MC44OTc2IDE2LjM0OTNDNDAuMDYzNiAyMS42MDgxIDM5LjY0NjYgMjQuMjM3NiAzNy43MTk5IDI1LjM1MDRDMzUuNzkzMiAyNi40NjMzIDMzLjMwODUgMjUuNTA5OCAyOC4zMzkxIDIzLjYwM0wyMC4wOTE3IDIwLjQzODNDMTkuMTg4MiAyMC4wOTE2IDE4LjczNjQgMTkuOTE4MyAxOC4yODA2IDE5Ljk4NjdDMTcuODI0NyAyMC4wNTUxIDE3LjQ0MzcgMjAuMzUzNCAxNi42ODE3IDIwLjk1MDFMOS4zODYzMSAyNi42NjIxQzcuNDYzNTYgMjguMTY3NSA2LjUwMjE4IDI4LjkyMDIgNi41ODg0NSAyOS44Njk3QzYuNjc0NzIgMzAuODE5MSA3Ljc1NjAxIDMxLjM4NiA5LjkxODU5IDMyLjUxOTlMMzYuMTM0IDQ2LjI2NTRDNDQuOTM1OCA1MC44ODA1IDQ5LjMzNjcgNTMuMTg4IDUyLjY3MyA1MS4yNjFDNTYuMDA5MyA0OS4zMzQgNTYuMjEyMiA0NC4zNjczIDU2LjYxODEgMzQuNDMzOUw1Ny44MjY5IDQuODQ4MzdDNTcuOTI2NiAyLjQwNzc4IDU3Ljk3NjQgMS4xODc0OCA1Ny4xOTc3IDAuNjM4MDM2QzU2LjQxOSAwLjA4ODU4NzMgNTUuMjg2NyAwLjU0NTE1NiA1My4wMjIxIDEuNDU4MjlMNDQuNDI5OCA0LjkyMjk0WiIgZmlsbD0iI0RDMjYyNiIvPgo8cGF0aCBkPSJNMTA0Ljc3NCAyMC41NDk4QzEwNC4wMTIgMTkuOTUzMSAxMDMuNjMxIDE5LjY1NDggMTAzLjE3NSAxOS41ODY0QzEwMi43MTkgMTkuNTE4IDEwMi4yNjcgMTkuNjkxMyAxMDEuMzY0IDIwLjAzOEw5My4xMTYyIDIzLjIwMjdDODguMTQ2OCAyNS4xMDk1IDg1LjY2MjIgMjYuMDYzIDgzLjczNTUgMjQuOTUwMUM4MS44MDg4IDIzLjgzNzMgODEuMzkxNyAyMS4yMDc4IDgwLjU1NzcgMTUuOTQ5TDc5LjE3MzUgNy4yMjExNUM3OS4wMjE5IDYuMjY1MDEgNzguOTQ2MSA1Ljc4Njk0IDc4LjY1OSA1LjQyNjIyQzc4LjM3MTggNS4wNjU1IDc3LjkyMzEgNC44ODQ1NCA3Ny4wMjU1IDQuNTIyNjRMNjguNDMzMiAxLjA1Nzk5QzY2LjE2ODYgMC4xNDQ4NTQgNjUuMDM2NCAtMC4zMTE3MTQgNjQuMjU3NiAwLjIzNzczNEM2My40Nzg5IDAuNzg3MTgyIDYzLjUyODggMi4wMDc0OCA2My42Mjg1IDQuNDQ4MDdMNjQuODM3MiAzNC4wMzM2QzY1LjI0MzEgNDMuOTY3IDY1LjQ0NiA0OC45MzM3IDY4Ljc4MjMgNTAuODYwN0M3Mi4xMTg2IDUyLjc4NzcgNzYuNTE5NSA1MC40ODAyIDg1LjMyMTQgNDUuODY1MUwxMTEuNTM3IDMyLjExOTZDMTEzLjY5OSAzMC45ODU3IDExNC43ODEgMzAuNDE4OCAxMTQuODY3IDI5LjQ2OTRDMTE0Ljk1MyAyOC41MTk5IDExMy45OTIgMjcuNzY3MiAxMTIuMDY5IDI2LjI2MThMMTA0Ljc3NCAyMC41NDk4WiIgZmlsbD0iIzBEOTQ4OCIvPgo8cGF0aCBkPSJNMC4xMzQ0NTEgODAuOTg4OEMtMC4wMDEwMjQxNCA4MC4wMzAzIC0wLjA2ODc2MDEgNzkuNTUxIDAuMDk5OTM0MiA3OS4xMjE5QzAuMjY4NjI4IDc4LjY5MjcgMC42NDQ1NjMgNzguMzg4IDEuMzk2NDMgNzcuNzc4Nkw4LjI1OTY4IDcyLjIxNTRDMTIuMzk1IDY4Ljg2MzQgMTQuNDYyNyA2Ny4xODc0IDE0LjQ2MjcgNjQuOTYxN0MxNC40NjI3IDYyLjczNiAxMi4zOTUgNjEuMDYgOC4yNTk2OSA1Ny43MDhMMS4zOTY0MyA1Mi4xNDQ4QzAuNjQ0NTYyIDUxLjUzNTMgMC4yNjg2MjcgNTEuMjMwNiAwLjA5OTkzMjkgNTAuODAxNUMtMC4wNjg3NjEzIDUwLjM3MjMgLTAuMDAxMDIyNjggNDkuODkzMSAwLjEzNDQ1MyA0OC45MzQ1TDEuNDMxNDEgMzkuNzU3OUMxLjc3MzIzIDM3LjMzOTMgMS45NDQxNCAzNi4xMyAyLjgwOTE0IDM1LjczQzMuNjc0MTQgMzUuMzMwMSA0LjcwNTU3IDM1Ljk4MzQgNi43Njg0NCAzNy4yOTAxTDMxLjc3NSA1My4xMzAxQzQwLjE3MSA1OC40NDg1IDQ0LjM2OSA2MS4xMDc2IDQ0LjM2OSA2NC45NjE3QzQ0LjM2OSA2OC44MTU3IDQwLjE3MSA3MS40NzQ5IDMxLjc3NSA3Ni43OTMyTDYuNzY4NDMgOTIuNjMzMkM0LjcwNTU3IDkzLjkzOTkgMy42NzQxNCA5NC41OTMzIDIuODA5MTQgOTQuMTkzM0MxLjk0NDE0IDkzLjc5MzMgMS43NzMyMyA5Mi41ODQgMS40MzE0IDkwLjE2NTVMMC4xMzQ0NTEgODAuOTg4OFoiIGZpbGw9IiMyQzU3M0UiLz4KPHBhdGggZD0iTTEwNC41NTQgMTA5LjEwNkMxMDMuNzkyIDEwOS43MDMgMTAzLjQxMSAxMTAuMDAxIDEwMi45NTYgMTEwLjA2OUMxMDIuNSAxMTAuMTM4IDEwMi4wNDggMTA5Ljk2NCAxMDEuMTQ1IDEwOS42MThMOTIuODk3MSAxMDYuNDUzQzg3LjkyNzcgMTA0LjU0NiA4NS40NDMgMTAzLjU5MyA4My41MTYzIDEwNC43MDZDODEuNTg5NiAxMDUuODE5IDgxLjE3MjYgMTA4LjQ0OCA4MC4zMzg2IDExMy43MDdMNzguOTU0NCAxMjIuNDM1Qzc4LjgwMjcgMTIzLjM5MSA3OC43MjY5IDEyMy44NjkgNzguNDM5OCAxMjQuMjNDNzguMTUyNyAxMjQuNTkgNzcuNzAzOSAxMjQuNzcxIDc2LjgwNjQgMTI1LjEzM0w2OC4yMTQxIDEyOC41OThDNjUuOTQ5NSAxMjkuNTExIDY0LjgxNzIgMTI5Ljk2OCA2NC4wMzg1IDEyOS40MThDNjMuMjU5NyAxMjguODY5IDYzLjMwOTYgMTI3LjY0OCA2My40MDkzIDEyNS4yMDhMNjQuNjE4MSA5NS42MjIyQzY1LjAyMzkgODUuNjg4OCA2NS4yMjY5IDgwLjcyMjIgNjguNTYzMSA3OC43OTUxQzcxLjg5OTQgNzYuODY4MSA3Ni4zMDA0IDc5LjE3NTcgODUuMTAyMiA4My43OTA3TDExMS4zMTggOTcuNTM2MkMxMTMuNDggOTguNjcwMSAxMTQuNTYxIDk5LjIzNzEgMTE0LjY0OCAxMDAuMTg2QzExNC43MzQgMTAxLjEzNiAxMTMuNzczIDEwMS44ODkgMTExLjg1IDEwMy4zOTRMMTA0LjU1NCAxMDkuMTA2WiIgZmlsbD0iI0ZGQjAyMCIvPgo8cGF0aCBkPSJNMTIxLjE5OSA0OS4wMTEyQzEyMS4zMzQgNDkuOTY5NyAxMjEuNDAyIDUwLjQ0OSAxMjEuMjMzIDUwLjg3ODFDMTIxLjA2NSA1MS4zMDczIDEyMC42ODkgNTEuNjEyIDExOS45MzcgNTIuMjIxNEwxMTMuMDc0IDU3Ljc4NDZDMTA4LjkzOCA2MS4xMzY2IDEwNi44NzEgNjIuODEyNiAxMDYuODcxIDY1LjAzODNDMTA2Ljg3MSA2Ny4yNjQxIDEwOC45MzggNjguOTQgMTEzLjA3NCA3Mi4yOTIxTDExOS45MzcgNzcuODU1MkMxMjAuNjg5IDc4LjQ2NDcgMTIxLjA2NSA3OC43Njk0IDEyMS4yMzMgNzkuMTk4NUMxMjEuNDAyIDc5LjYyNzcgMTIxLjMzNCA4MC4xMDY5IDEyMS4xOTkgODEuMDY1NUwxMTkuOTAyIDkwLjI0MjFDMTE5LjU2IDkyLjY2MDcgMTE5LjM4OSA5My44NyAxMTguNTI0IDk0LjI3QzExNy42NTkgOTQuNjY5OSAxMTYuNjI4IDk0LjAxNjYgMTE0LjU2NSA5Mi43MDk5TDg5LjU1ODMgNzYuODY5OUM4MS4xNjIzIDcxLjU1MTUgNzYuOTY0MyA2OC44OTI0IDc2Ljk2NDMgNjUuMDM4M0M3Ni45NjQzIDYxLjE4NDMgODEuMTYyMyA1OC41MjUxIDg5LjU1ODMgNTMuMjA2OEwxMTQuNTY1IDM3LjM2NjhDMTE2LjYyOCAzNi4wNjAxIDExNy42NTkgMzUuNDA2OCAxMTguNTI0IDM1LjgwNjdDMTE5LjM4OSAzNi4yMDY3IDExOS41NiAzNy40MTYgMTE5LjkwMiAzOS44MzQ1TDEyMS4xOTkgNDkuMDExMloiIGZpbGw9IiMyNTYzRUIiLz4KPHBhdGggZD0iTTE2LjU1OTcgMTA5LjQ1QzE3LjMyMTcgMTEwLjA0NyAxNy43MDI4IDExMC4zNDUgMTguMTU4NiAxMTAuNDE0QzE4LjYxNDQgMTEwLjQ4MiAxOS4wNjYyIDExMC4zMDkgMTkuOTY5NyAxMDkuOTYyTDI4LjIxNzEgMTA2Ljc5N0MzMy4xODY1IDEwNC44OSAzNS42NzEyIDEwMy45MzcgMzcuNTk3OSAxMDUuMDVDMzkuNTI0NiAxMDYuMTYzIDM5Ljk0MTYgMTA4Ljc5MiA0MC43NzU2IDExNC4wNTFMNDIuMTU5OCAxMjIuNzc5QzQyLjMxMTQgMTIzLjczNSA0Mi4zODcyIDEyNC4yMTMgNDIuNjc0NCAxMjQuNTc0QzQyLjk2MTUgMTI0LjkzNSA0My40MTAzIDEyNS4xMTUgNDQuMzA3OCAxMjUuNDc3TDUyLjkwMDEgMTI4Ljk0MkM1NS4xNjQ3IDEyOS44NTUgNTYuMjk3IDEzMC4zMTIgNTcuMDc1NyAxMjkuNzYyQzU3Ljg1NDQgMTI5LjIxMyA1Ny44MDQ2IDEyNy45OTMgNTcuNzA0OSAxMjUuNTUyTDU2LjQ5NjEgOTUuOTY2NEM1Ni4wOTAyIDg2LjAzMyA1NS44ODczIDgxLjA2NjMgNTIuNTUxIDc5LjEzOTNDNDkuMjE0OCA3Ny4yMTIzIDQ0LjgxMzggNzkuNTE5OCAzNi4wMTIgODQuMTM0OUw5Ljc5NjYxIDk3Ljg4MDRDNy42MzQwMyA5OS4wMTQzIDYuNTUyNzQgOTkuNTgxMiA2LjQ2NjQ3IDEwMC41MzFDNi4zODAyIDEwMS40OCA3LjM0MTU3IDEwMi4yMzMgOS4yNjQzMyAxMDMuNzM4TDE2LjU1OTcgMTA5LjQ1WiIgZmlsbD0iIzdDM0FFRCIvPgo8L3N2Zz4K" alt="The Veehive mark">
@@ -739,6 +770,77 @@ section[hidden]{display:none}
   </table></div>
 </section>
 
+
+<section data-tab="sales">
+  <div class="sec-h"><p class="eyebrow">The pitch</p><h2>Say it the same way every time</h2>
+  <p>Click any line to copy it. These are the canonical forms &mdash; a deck or an email that uses different words makes the next conversation harder.</p></div>
+
+  <div class="say"><span class="k">In one line</span>
+    <button class="cp v" data-copy="Power your business with bespoke agentic apps.">Power your business with bespoke agentic apps.</button></div>
+  <div class="say"><span class="k">The shape of it</span>
+    <button class="cp v" data-copy="Six agentic apps. One harness.">Six agentic apps. One harness.</button></div>
+  <div class="say"><span class="k">In a paragraph</span>
+    <button class="cp v v--sm" data-copy="Six agentic apps &mdash; for support, content, projects, frontline, campaigns and documents &mdash; each one shaped around how your business already runs. Deploy one, or put the whole hive to work.">Six agentic apps &mdash; for support, content, projects, frontline, campaigns and documents &mdash; each one shaped around how your business already runs. Deploy one, or put the whole hive to work.</button></div>
+  <div class="say"><span class="k">The two ways to buy</span>
+    <button class="cp v v--sm" data-copy="Same company, two ways to buy. Veehive.ai is where you deploy our products and we configure them to your business. Veehive Labs builds what belongs to you, and trains your team to run it.">Same company, two ways to buy. Veehive.ai is where you deploy our products and we configure them to your business. Veehive Labs builds what belongs to you, and trains your team to run it.</button></div>
+
+  <h3 style="margin-top:26px">One line per app</h3>
+  <div class="tw sk-apps"><table><tbody id="sk-apps"></tbody></table></div>
+</section>
+
+<section data-tab="sales">
+  <div class="sec-h"><p class="eyebrow">Proof</p><h2>Who we have done it for</h2>
+  <p>Read live from <code>/api/case-studies.json</code>, the same file veehivelabs.com reads. If a name here is wrong or an outcome has changed, fix the JSON and every surface follows.</p></div>
+  <div class="sk-grid2" id="sk-cases"></div>
+  <div class="dl-row"><a class="dl" href="https://veehive.ai/api/case-studies.json">THE RAW JSON</a></div>
+</section>
+
+<section data-tab="sales">
+  <div class="sec-h"><p class="eyebrow">Leave-behinds</p><h2>What to hand over</h2>
+  <p>Print-ready. Send the PDF, not a screenshot of it.</p></div>
+  <div class="sk-grid3">
+    <div class="sk-card"><h3>The A4 leaflet</h3>
+      <p class="sk-note">Both sides, the six apps and the seal. For a meeting or a stand.</p>
+      <div class="dl-row"><a class="dl" href="../sales/veehive-flyer-A4.pdf" download>PDF</a></div></div>
+    <div class="sk-card"><h3>Business cards</h3>
+      <p class="sk-note">One per person, 3.5 &times; 2 in at 300&nbsp;dpi, ready for a printer.</p>
+      <div class="dl-row" id="sk-cards"></div></div>
+    <div class="sk-card"><h3>Logos and marks</h3>
+      <p class="sk-note">For a partner deck or a co-branded page. Use the SVG wherever it will scale.</p>
+      <div class="dl-row"><a class="dl" href="../logo/veehive-ai-logo.svg" download>LOGO SVG</a></div></div>
+  </div>
+</section>
+
+<section data-tab="sales">
+  <div class="sec-h"><p class="eyebrow">Credibility</p><h2>What to cite, and how</h2></div>
+  <div class="sk-grid2">
+    <div class="sk-card"><h3>Dubai AI Seal &mdash; Tier E</h3>
+      <p class="sk-note">Say &ldquo;Dubai AI Seal Tier E certified&rdquo;. Do not round it up, and do not claim a tier we do not hold.</p>
+      <div class="dl-row"><a class="dl" href="../seal/dubai-ai-seal.png" download>THE SEAL</a></div></div>
+    <div class="sk-card"><h3>Press</h3>
+      <p class="sk-note">Entrepreneur ME, Gulf Business, WAM, TahawulTech, Zawya, Hindu Business Line, Times of India, Dubai One TV.</p></div>
+  </div>
+</section>
+
+<section data-tab="sales">
+  <div class="sec-h"><p class="eyebrow">Objections</p><h2>The questions that actually come up</h2>
+  <p>Taken from the site&rsquo;s own FAQ, so what a buyer reads online and what they hear from you are the same answer.</p></div>
+  <div id="sk-faq"></div>
+</section>
+
+<section data-tab="sales">
+  <div class="sec-h"><p class="eyebrow">Honest gaps</p><h2>What this kit does not have yet</h2>
+  <p>Listed rather than quietly missing, so nobody promises a buyer something that does not exist.</p></div>
+  <div class="sk-gap"><h3>Not built</h3>
+    <ul>
+      <li><strong>A pitch deck.</strong> No slide template exists yet; decks are being built from scratch each time, which is how wording drifts.</li>
+      <li><strong>A price list.</strong> Nothing published. Pricing conversations are bespoke today &mdash; do not quote a figure from memory.</li>
+      <li><strong>Battle cards.</strong> No written comparison against named competitors.</li>
+      <li><strong>A proposal template.</strong> The card and leaflet are the only print pieces.</li>
+      <li><strong>Written case-study PDFs.</strong> The five above are one-paragraph entries, not leave-behinds.</li>
+    </ul></div>
+</section>
+
 <footer>
   <span>Veehive Tech FZ-LLC &middot; in5 Tech, Dubai Internet City</span>
   <span>veehive.ai</span>
@@ -933,5 +1035,74 @@ section[hidden]{display:none}
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); n.click(); }
     });
   });
+})();
+</script>
+
+<script>
+/* The sales tab's three live lists. The copy buttons need no code of their
+   own: the .cp handler above is document-level and already covers them. */
+(function () {
+  var apps = document.getElementById('sk-apps');
+  if (!apps) return;
+
+  var APPS = [
+    ['Mpliphi',    'Amplify your productivity. Not headcount.',        '--mpliphi'],
+    ['SnapaPro',   'Projects across a global team, finally on track.', '--snapapro'],
+    ['HiveStudio', 'Scale your content without losing your creativity.', '--hivestudio'],
+    ['HiveLink',   'Your frontline team, finally connected.',          '--hivelink'],
+    ['HiveMind',   'Launch campaigns like a team of fifty.',           '--hivemind'],
+    ['HiveDocs',   'Your paperwork, finally searchable.',              '--hivedocs']
+  ];
+  var HARNESS = ['HiveFront', 'One front window for the whole hive.', '--hivefront'];
+
+  apps.innerHTML = APPS.map(function (a) {
+    return '<tr><td class="sk-p" style="color:var(' + a[2] + ')">' + a[0] + '</td>'
+      + '<td><button class="cp" data-copy="' + a[1] + '">' + a[1] + '</button></td></tr>';
+  }).join('')
+  // the harness is not a seventh app, so it sits below the six with its own note
+  + '<tr><td class="sk-p" style="color:var(' + HARNESS[2] + ')">' + HARNESS[0] + '</td>'
+  + '<td><button class="cp" data-copy="' + HARNESS[1] + '">' + HARNESS[1] + '</button>'
+  + '<div class="sk-note">Not a seventh app \u2014 the window the six run in. '
+  + 'One sign-in, one day, one place.</div></td></tr>';
+
+  var PEOPLE = ['sathish-jeyakumar', 'chakir-qatab', 'fahim-ak', 'raheela-taj',
+                'nitesh-duraivel', 'kelvin-jebastin'];
+  document.getElementById('sk-cards').innerHTML = PEOPLE.map(function (p) {
+    return '<a class="dl" href="../business-card/cards/' + p + '.pdf" download>'
+      + p.split('-')[0].toUpperCase() + '</a>';
+  }).join('');
+
+  var COLOUR = {Mpliphi: '--mpliphi', SnapaPro: '--snapapro', HiveStudio: '--hivestudio',
+                HiveLink: '--hivelink', HiveMind: '--hivemind', HiveDocs: '--hivedocs'};
+  fetch('https://veehive.ai/api/case-studies.json').then(function (r) { return r.json(); }).then(function (d) {
+    document.getElementById('sk-cases').innerHTML = (d.case_studies || []).map(function (c) {
+      var col = COLOUR[c.product] || '--hivelink';
+      return '<div class="sk-cs">'
+        + '<span class="sk-who">' + c.customer + '</span>'
+        + '<span class="sk-meta">' + [c.industry, c.region].filter(Boolean).join(' &middot; ') + '</span>'
+        + '<span class="sk-head">' + (c.headline || '') + '</span>'
+        + '<span class="sk-out">' + (c.outcome || c.summary || '') + '</span>'
+        + '<span><span class="sk-pill" style="color:var(' + col + ');border:1px solid var(' + col + ')">'
+        + c.product + '</span></span></div>';
+    }).join('');
+  }).catch(function () {
+    document.getElementById('sk-cases').innerHTML =
+      '<div class="sk-card">Could not load the case studies. The file is at <code>/api/case-studies.json</code>.</div>';
+  });
+
+  // the FAQ comes from the homepage's own structured data, so the two cannot diverge
+  fetch('https://veehive.ai/').then(function (r) { return r.text(); }).then(function (html) {
+    var blocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
+    for (var i = 0; i < blocks.length; i++) {
+      var data;
+      try { data = JSON.parse(blocks[i].replace(/<\/?script[^>]*>/g, '')); } catch (e) { continue; }
+      if (data['@type'] !== 'FAQPage') continue;
+      document.getElementById('sk-faq').innerHTML = data.mainEntity.map(function (q) {
+        return '<div class="sk-faq"><div class="sk-q">' + q.name + '</div>'
+          + '<div class="sk-a">' + q.acceptedAnswer.text + '</div></div>';
+      }).join('');
+      return;
+    }
+  }).catch(function () {});
 })();
 </script>

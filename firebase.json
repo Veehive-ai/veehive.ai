@@ -8,16 +8,6 @@
     ],
     "redirects": [
       {
-        "source": "/sales",
-        "destination": "/brand/sales/",
-        "type": 301
-      },
-      {
-        "source": "/sales/:rest*",
-        "destination": "/brand/sales/:rest*",
-        "type": 301
-      },
-      {
         "source": "/hivelink.html",
         "destination": "https://veehivelink.com",
         "type": 301

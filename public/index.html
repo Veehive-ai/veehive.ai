@@ -993,18 +993,60 @@
         .wf-beam {
             fill: none; stroke: url(#wfBeamFade); stroke-width: 1.4;
             stroke-linecap: round; vector-effect: non-scaling-stroke;
-            opacity: 0; transition: opacity 1s ease 0.3s;
+            opacity: 0; transition: opacity 0.35s ease;
         }
-        .wf-orbit.visible .wf-beam { opacity: 1; }
+        /* The track stays invisible at rest — only the traveling pulse shows,
+           like a firefly rather than a wire. Hovering (or focusing) a cell,
+           or the hub itself, lights its own track so the connection is there
+           on demand instead of drawn across the page at all times. */
+        .wf-orbit__stage:has(> div:nth-of-type(2) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(1) { opacity: 0.6; }
+        .wf-orbit__stage:has(> div:nth-of-type(3) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(2) { opacity: 0.6; }
+        .wf-orbit__stage:has(> div:nth-of-type(4) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(3) { opacity: 0.6; }
+        .wf-orbit__stage:has(> div:nth-of-type(5) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(4) { opacity: 0.6; }
+        .wf-orbit__stage:has(> div:nth-of-type(6) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(5) { opacity: 0.6; }
+        .wf-orbit__stage:has(> div:nth-of-type(7) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(6) { opacity: 0.6; }
+        .wf-orbit__stage:has(> div:nth-of-type(8) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(7) { opacity: 0.6; }
+        .wf-orbit__stage:has(.wf-orbit__hub a:is(:hover,:focus-visible)) .wf-beam { opacity: 0.4; }
+        /* The ring itself stays put — a quiet track showing the cells orbit
+           the hub — breathing gently so it never reads as a flat, static line. */
+        .wf-ring {
+            fill: none; stroke: rgba(255,255,255,0.3); stroke-width: 1.2;
+            stroke-dasharray: 2 6; vector-effect: non-scaling-stroke;
+            filter: drop-shadow(0 0 1px rgba(107,130,255,0.5));
+            animation: wfRingBreathe 4s ease-in-out infinite;
+        }
+        html.light .wf-ring { stroke: rgba(15,26,32,0.24); filter: drop-shadow(0 0 1px rgba(59,91,255,0.35)); }
+        @keyframes wfRingBreathe {
+            0%, 100% { opacity: 0.7; filter: drop-shadow(0 0 1px rgba(107,130,255,0.4)); }
+            50% { opacity: 1; filter: drop-shadow(0 0 3px rgba(107,130,255,0.8)); }
+        }
         /* The traveling point of light each beam carries back and forth; its
-           own <animate> handles the fade in/out at each end. */
+           own <animate> never stops, so opacity (not display) is what shows or
+           hides it — toggling display would desync it from its SMIL timeline
+           and leave it stuck after the first hover. A wrapping <g> carries the
+           fade so the circle's own opacity animation keeps running underneath. */
+        .wf-pulse-wrap { opacity: 0; transition: opacity 0.4s ease; }
         .wf-pulse {
             fill: #fff;
-            filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 7px #6B82FF);
+            filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px #8ea2ff);
         }
+        .wf-orbit__stage:has(> div:nth-of-type(2) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(1) { opacity: 1; }
+        .wf-orbit__stage:has(> div:nth-of-type(3) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(2) { opacity: 1; }
+        .wf-orbit__stage:has(> div:nth-of-type(4) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(3) { opacity: 1; }
+        .wf-orbit__stage:has(> div:nth-of-type(5) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(4) { opacity: 1; }
+        .wf-orbit__stage:has(> div:nth-of-type(6) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(5) { opacity: 1; }
+        .wf-orbit__stage:has(> div:nth-of-type(7) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(6) { opacity: 1; }
+        .wf-orbit__stage:has(> div:nth-of-type(8) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(7) { opacity: 1; }
+        .wf-orbit__stage:has(.wf-orbit__hub a:is(:hover,:focus-visible)) .wf-pulse-wrap { opacity: 1; }
+        /* Hovering (or focusing) any cell lights up both ends of its link —
+           the cell's own badge glow brightens via :hover already; this brightens
+           the hub's glow to match, so the connection reads at both ends. */
+        .wf-orbit__hub .workforce-badge::before { transition: opacity 0.4s ease, transform 0.4s ease; }
+        .wf-orbit__stage:has(.wf-node a:is(:hover,:focus-visible)) .wf-orbit__hub .workforce-badge::before { opacity: 0.7; transform: scale(1.15); }
         @media (prefers-reduced-motion: reduce) {
             .wf-beam { transition: none; opacity: 1; }
-            .wf-pulse { display: none; }
+            .wf-ring { animation: none; }
+            .wf-pulse-wrap { opacity: 0; }
         }
 
         /* Hub — its bee dead centre, its label hanging into the open wedge. */
@@ -3122,18 +3164,21 @@
                         <path class="wf-beam" d="M0,0 Q41.0,-38.6 58.5,-55.2"/>
                         <path class="wf-beam" d="M0,0 Q57.9,3.4 82.7,4.8"/>
                         <path class="wf-beam" d="M0,0 Q35.8,42.7 51.2,61.0"/>
+                        <!-- The orbit itself — the 280deg arc the seven cells sit
+                             on, leaving the same bottom wedge open for Kel's label. -->
+                        <path class="wf-ring" d="M-64.3,76.6 A100,100 0 1 1 64.3,76.6"/>
 
                         <!-- One point of light per beam: it eases out to the bee,
                              rests, eases back to Kel, rests again — fading in and
                              out at each end rather than snapping direction, so it
                              reads as a slow, deliberate drift, not a bounce. -->
-                        <circle class="wf-pulse" r="2"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q-35.8,42.7 -51.2,61.0"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle>
-                        <circle class="wf-pulse" r="2"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q-57.9,3.4 -82.7,4.8"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle>
-                        <circle class="wf-pulse" r="2"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q-41.0,-38.6 -58.5,-55.2"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle>
-                        <circle class="wf-pulse" r="2"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q0,-53.2 0,-76.0"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle>
-                        <circle class="wf-pulse" r="2"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q41.0,-38.6 58.5,-55.2"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle>
-                        <circle class="wf-pulse" r="2"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q57.9,3.4 82.7,4.8"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle>
-                        <circle class="wf-pulse" r="2"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q35.8,42.7 51.2,61.0"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle>
+                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q-35.8,42.7 -51.2,61.0"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
+                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q-57.9,3.4 -82.7,4.8"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
+                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q-41.0,-38.6 -58.5,-55.2"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
+                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q0,-53.2 0,-76.0"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
+                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q41.0,-38.6 58.5,-55.2"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
+                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q57.9,3.4 82.7,4.8"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
+                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q35.8,42.7 51.2,61.0"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
                     </svg>
 
                     <div class="wf-orbit__hub">

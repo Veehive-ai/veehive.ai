@@ -1655,6 +1655,14 @@
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
         }
+        /* A fixed element repaints this blur on every scroll frame; a lighter
+           blur is much cheaper on mobile GPUs and reads almost the same. */
+        @media (max-width: 640px) {
+            .nav-blur {
+                backdrop-filter: saturate(140%) blur(8px);
+                -webkit-backdrop-filter: saturate(140%) blur(8px);
+            }
+        }
 
         /* ── HiveMetal (air-gapped deployment) ─────────────────── */
         .hm-diagram { width: 100%; height: auto; display: block; color: var(--text); }
@@ -4447,8 +4455,15 @@
 </script>
 
 <!-- Mpliphi web widget: Phi chat for this landing page -->
-<script src="https://mpliphi.com/widget.js"
-        data-product-id="262aa81c-5659-4bf5-8151-603a0362ca3e"
-        data-api-key="mk_5a09aa57f32173692e15d177e36762406d18c4e1"></script>
+<!-- Loaded after window.load so this third-party script can't delay the page's own load event. -->
+<script>
+window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = 'https://mpliphi.com/widget.js';
+    s.dataset.productId = '262aa81c-5659-4bf5-8151-603a0362ca3e';
+    s.dataset.apiKey = 'mk_5a09aa57f32173692e15d177e36762406d18c4e1';
+    document.body.appendChild(s);
+});
+</script>
 </body>
 </html>

@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Veehive Billing</title>
+<script>
+  // Same rule as the main site: light unless the visitor chose dark.
+  try { if (localStorage.getItem('veehive-theme') !== 'dark') document.documentElement.classList.add('light'); }
+  catch (e) { document.documentElement.classList.add('light'); }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brand/tokens.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>window.BILLING_API = 'https://us-central1-unified-chess-449404-n1.cloudfunctions.net/billing-admin-api';</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--vh-color-bg);color:var(--vh-color-text);
+     font-family:var(--vh-font-sans);line-height:var(--vh-leading-normal)}
+html.light body{background:#fff}
+.wrap{max-width:1180px;margin:0 auto;
+      padding-left:max(16px,env(safe-area-inset-left,0px));
+      padding-right:max(16px,env(safe-area-inset-right,0px));
+      padding-block:48px 80px}
+h1,h2,h3{font-family:var(--vh-font-display);margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,42px);font-weight:var(--vh-weight-extrabold);margin-top:16px}
+h2{font-size:24px;font-weight:var(--vh-weight-extrabold)}
+h3{font-size:14.5px;font-weight:var(--vh-weight-semibold)}
+p{margin:0}
+.eyebrow{font-family:var(--vh-font-mono);font-size:11px;letter-spacing:.14em;
+         text-transform:uppercase;color:var(--vh-color-text-muted)}
+.lede{color:var(--vh-color-text-muted);margin-top:12px;max-width:66ch;font-size:var(--vh-text-lg)}
+section{padding-block:32px;border-top:1px solid var(--vh-color-border)}
+.sec-h{margin-bottom:18px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sec-h > div{flex:1;min-width:240px}
+.sec-h p.sub{color:var(--vh-color-text-muted);max-width:66ch;margin-top:6px;font-size:var(--vh-text-sm)}
+.card{border:1px solid var(--vh-color-border);border-radius:var(--vh-radius-md);
+      background:var(--vh-color-surface);padding:16px 18px;min-width:0}
+:focus-visible{outline:var(--vh-focus-width) solid var(--vh-focus-ring);outline-offset:var(--vh-focus-offset);border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* top bar: styled like the internal pages' bar, but billing stands alone (not linked from or to them) */
+.vh-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center;
+  margin:0 0 26px;padding:0 0 14px;border-bottom:1px solid rgba(128,128,128,.22)}
+.vh-nav a,.vh-nav button{font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:11px;
+  letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:none;border:0;cursor:pointer;
+  padding:6px 11px;border-radius:7px;color:inherit;opacity:.55}
+.vh-nav a:hover,.vh-nav button:hover{opacity:1;background:rgba(128,128,128,.12)}
+.vh-nav a[aria-current="page"]{opacity:1;background:rgba(128,128,128,.16);font-weight:600}
+.vh-nav .right{margin-left:auto}
+/* theme switch: copied from the Mpliphi app (components/shared/theme-toggle.tsx): a round button showing the CURRENT mode */
+.vh-nav .theme{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid var(--vh-color-border-hover);opacity:1;
+  display:inline-flex;align-items:center;justify-content:center;color:var(--vh-color-text-muted)}
+.vh-nav .theme:hover{color:var(--vh-color-text);background:rgba(128,128,128,.12)}
+.vh-nav .theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.vh-nav .here{margin:0;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 0;font-weight:600}
+
+/* gate */
+.gate{max-width:380px;margin:12vh auto 0}
+.gate form{margin-top:0;display:flex;flex-direction:column;gap:10px}
+.gate label{font-family:var(--vh-font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--vh-color-text-muted)}
+.gate input{font:inherit;font-size:15px;padding:11px 14px;border-radius:var(--vh-radius-sm);
+  border:1px solid var(--vh-color-border-hover);background:var(--vh-color-surface);color:var(--vh-color-text)}
+.pwbox{position:relative}
+.pwbox input{width:100%;padding-right:46px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;
+  color:var(--vh-color-text-muted);cursor:pointer;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.eye:hover{color:var(--vh-color-text)}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eye .off{display:none}
+.eye[aria-pressed="true"] .on{display:none}
+.eye[aria-pressed="true"] .off{display:block}
+.gate .err{color:var(--vh-color-danger);font-size:var(--vh-text-sm);min-height:1.4em}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:11px 20px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--vh-color-brand);background:var(--vh-color-brand);color:#fff}
+.btn:hover{background:var(--vh-color-brand-hover);border-color:var(--vh-color-brand-hover)}
+
+/* filters: one row above everything they control */
+.filters{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;margin-top:0}
+.f{display:flex;flex-direction:column;gap:6px}
+.f > span{font-family:var(--vh-font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--vh-color-text-muted)}
+select,input[type=date]{font:inherit;font-size:13.5px;padding:7px 10px;border-radius:var(--vh-radius-sm);
+  border:1px solid var(--vh-color-border-hover);background:var(--vh-color-bg);color:var(--vh-color-text)}
+input[type=date]{padding:6px 8px;color-scheme:dark}
+html.light input[type=date]{color-scheme:light}
+.seg{display:inline-flex;border:1px solid var(--vh-color-border-hover);border-radius:var(--vh-radius-sm);padding:2px;gap:2px}
+.seg button{font:inherit;font-size:13px;padding:5px 11px;border:0;border-radius:6px;background:none;color:var(--vh-color-text-muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--vh-color-surface-raised);color:var(--vh-color-text);font-weight:600;box-shadow:inset 0 0 0 1px var(--vh-color-border-hover)}
+/* project / service pickers: a dropdown of checkboxes, like the GCP report's filter tiles */
+.dd{position:relative}
+.dd > summary{list-style:none;cursor:pointer;font-size:13.5px;padding:7px 30px 7px 10px;border-radius:var(--vh-radius-sm);
+  border:1px solid var(--vh-color-border-hover);background:var(--vh-color-bg);color:var(--vh-color-text);white-space:nowrap;position:relative}
+.dd > summary::-webkit-details-marker{display:none}
+.dd > summary::after{content:'';position:absolute;right:11px;top:50%;width:6px;height:6px;margin-top:-5px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.6}
+.dd[open] > summary{border-color:var(--vh-color-brand)}
+.dd .menu{position:absolute;z-index:5;top:calc(100% + 6px);left:0;min-width:240px;max-height:340px;overflow:auto;
+  background:var(--vh-color-bg);border:1px solid var(--vh-color-border-hover);border-radius:var(--vh-radius-sm);box-shadow:var(--vh-shadow-md);padding:6px}
+html.light .dd .menu{background:#fff}
+.dd .quick{display:flex;gap:6px;padding:4px 6px 8px;border-bottom:1px solid var(--vh-color-border);margin-bottom:4px;flex-wrap:wrap}
+.dd .quick button{font:inherit;font-size:12px;color:var(--vh-color-brand);background:none;border:0;cursor:pointer;padding:2px 4px}
+.dd label{display:flex;align-items:center;gap:8px;padding:5px 6px;font-size:13.5px;border-radius:6px;cursor:pointer}
+.dd label:hover{background:var(--vh-color-surface-raised)}
+.dd label i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none}
+.dd .kind{font-family:var(--vh-font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--vh-color-text-muted);padding:8px 6px 2px}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;padding:7px 0;cursor:pointer}
+.stamp{margin-left:auto;font-size:12.5px;color:var(--vh-color-text-muted);align-self:center}
+@media(max-width:640px){.stamp{margin-left:0;width:100%}}
+
+/* report header: cost to date + change, like GCP's report header */
+.head{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:16px 32px;align-items:end;
+  margin-top:26px;padding-top:22px;border-top:1px solid var(--vh-color-border)}
+/* fixed columns: ticking "Include credits" changes the words, never the layout */
+.head > div{min-width:0}
+@media(max-width:860px){.head{grid-template-columns:repeat(3,minmax(0,1fr))}.head > div:first-child{grid-column:1 / -1}}
+@media(max-width:520px){.head{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.head .k{font-family:var(--vh-font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--vh-color-text-muted)}
+.head .v{font-family:var(--vh-font-display);font-weight:var(--vh-weight-extrabold);font-size:30px;letter-spacing:-.02em;margin-top:4px}
+.head .v.sm{font-size:20px}
+.head .s{font-size:12.5px;color:var(--vh-color-text-muted);margin-top:2px}
+.up{color:var(--vh-color-danger)} .down{color:var(--vh-color-success)}
+
+/* charts */
+/* categorical slots: the dataviz reference palette, validated in both modes (adjacent CVD dE >= 8.4).
+   Projects own slots 1-8 in a fixed order; services take slots by all-time size, the 8th is Other. */
+:root{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--s7:#9085e9;--s8:#e66767;--other:#6f6e69;
+  --grid:rgba(255,255,255,.08);--axis:var(--vh-color-text-muted);--settle:rgba(15,26,32,.55);
+  /* projects: each app in its brand-kit colour (veehive.ai/brand), a lighter step of the same hue on the dark ground;
+     clients in colours no app uses. Stacking order and client picks searched with the dataviz CVD check:
+     worst neighbouring pair dE 19.3 (target 8), every pair >= 12 (the brand's own HiveLink/HiveStudio gap) */
+  --p-mpliphi:#3F8A5C;--p-snapapro:#EF4444;--p-hivelink:#3B82F6;--p-hivemind:#F5A30A;--p-agen:#8B5CF6;
+  --p-crm-qc:#06B6D4;--p-veracis:#B45309;--p-aerodocs:#A8A29E;--team:#6B82FF;--client:#A8A29E}
+html.light{--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#6250d6;--s8:#e34948;--other:#a3a29c;
+  --grid:rgba(15,26,32,.08);--settle:rgba(255,255,255,.6);
+  --p-mpliphi:#2C573E;--p-snapapro:#DC2626;--p-hivelink:#2563EB;--p-hivemind:#FFB020;--p-agen:#7C3AED;
+  --p-crm-qc:#0891B2;--p-veracis:#92400E;--p-aerodocs:#78716C;--team:#3B5BFF;--client:#78716C}
+.viz svg{display:block;width:100%;height:auto;overflow:visible}
+.viz text{font-family:var(--vh-font-mono);font-size:10.5px;fill:var(--axis)}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--vh-color-text-muted);margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.hit:hover,.hit:focus-visible{fill:rgba(128,128,128,.08)}
+.tip{position:fixed;pointer-events:none;z-index:9;background:var(--vh-color-bg);color:var(--vh-color-text);
+  border:1px solid var(--vh-color-border-hover);border-radius:var(--vh-radius-sm);box-shadow:var(--vh-shadow-md);
+  padding:9px 11px;font-size:12.5px;min-width:190px;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.tip b{font-family:var(--vh-font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--vh-color-text-muted);display:block;margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .r i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:6px}
+.tip .r.t{border-top:1px solid var(--vh-color-border);margin-top:4px;padding-top:4px;font-weight:600}
+
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--vh-color-border);border-radius:var(--vh-radius-md);margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:var(--vh-text-sm)}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--vh-color-border);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-family:var(--vh-font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--vh-color-text-muted);font-weight:500}
+td.id{text-align:left;font-family:var(--vh-font-mono);font-size:11.5px;color:var(--vh-color-text-muted);white-space:normal}
+tbody tr.go{cursor:pointer}
+tbody tr.go:hover td{background:var(--vh-color-surface-raised)}
+tr.tot td{font-weight:700;border-bottom:0}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:8px;vertical-align:1px}
+.sub{color:var(--vh-color-text-muted);font-size:var(--vh-text-sm);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="vh-nav"><h1 class="here">Admin &middot; Billing</h1><button class="right theme" id="theme" type="button" role="switch"></button></nav>
+
+<div id="gate" class="gate" hidden>
+  <form id="gateForm">
+    <label for="pw">Team password</label>
+    <div class="pwbox">
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="eye" id="eye" type="button" aria-label="Show password" aria-pressed="false">
+        <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+      </button>
+    </div>
+    <p class="err" id="gateErr" role="alert"></p>
+    <button class="btn" type="submit">Open</button>
+  </form>
+</div>
+
+<main id="app" hidden>
+  <!-- filter bar: everything below follows it -->
+  <div class="filters">
+    <div class="f"><span>Time range</span><div class="seg" id="quick">
+      <button type="button" data-q="this">This month</button><button type="button" data-q="last">Last month</button><button type="button" data-q="3m">Last 3 months</button><button type="button" data-q="all">All</button></div></div>
+    <label class="f"><span>From</span><input type="date" id="from" required></label>
+    <label class="f"><span>To</span><input type="date" id="to" required></label>
+    <label class="f"><span>Group by</span><select id="groupby">
+      <option value="project">Project</option><option value="service">Service</option><option value="kind">Clients and team</option></select></label>
+    <div class="f"><span>Projects</span><details class="dd" id="ddP"><summary></summary><div class="menu"></div></details></div>
+    <div class="f"><span>Services</span><details class="dd" id="ddS"><summary></summary><div class="menu"></div></details></div>
+    <div class="f"><span>Savings</span><label class="check"><input type="checkbox" id="credits"> Include credits</label></div>
+    <p class="stamp" id="stamp"></p>
+  </div>
+
+  <div class="head" id="head"></div>
+
+  <div class="viz" style="margin-top:22px"><div class="legend" id="legend"></div><div id="chart"></div></div>
+
+  <div class="tw"><table id="table"></table></div>
+  <p class="sub" id="tableNote"></p>
+
+</main>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // ponytail: whole history in one payload (~12k rows); fine for years at this size, page by year if it grows past ~5 MB.
+  var PROJECTS = [
+    { id: 'crm-qc',   name: 'CRM-QC',   kind: 'client', gcp: 'crm-qc, crm-qc-staging-489707, staging slice of snapapro-vp' },
+    { id: 'aerodocs', name: 'AeroDocs', kind: 'client', gcp: 'jetaviation-aerodocs' },
+    { id: 'veracis',  name: 'Veracis',  kind: 'client', gcp: 'veracis-500908' },
+    { id: 'mpliphi',  name: 'Mpliphi',  kind: 'team',   gcp: 'mpliphi' },
+    { id: 'snapapro', name: 'SnapaPro', kind: 'team',   gcp: 'snapapro-vp, less the CRM-QC slice' },
+    { id: 'hivelink', name: 'HiveLink', kind: 'team',   gcp: 'veehive-link' },
+    { id: 'hivemind', name: 'HiveMind', kind: 'team',   gcp: 'mind-platform-494514' },
+    { id: 'agen',     name: 'HiveStudio', kind: 'team',   gcp: 'agen-platform-prod' }
+  ];
+  var KIND = { client: 'Clients', team: 'Team' };
+  var PBY = {}; PROJECTS.forEach(function (p) { PBY[p.id] = p; p.color = 'var(--p-' + p.id + ')'; });
+  // bottom-to-top in a stacked bar: keeps look-alike colours (Mpliphi green / SnapaPro red) apart
+  var STACK = ['mpliphi', 'hivelink', 'snapapro', 'crm-qc', 'hivemind', 'veracis', 'agen', 'aerodocs'];
+  var KCOLOR = { team: 'var(--team)', client: 'var(--client)' };   // Veehive blue for us, stone for clients
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var SETTLING_DAYS = 3, DAILY_MAX = 62;   // GCP charts by day up to 62 days, by month beyond
+
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+
+  var themeBtn = $('theme');
+  // Lucide sun / moon, same glyphs as the Mpliphi app
+  var SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  function themeLabel() {
+    var dark = !root.classList.contains('light');
+    themeBtn.innerHTML = dark ? MOON : SUN;
+    themeBtn.setAttribute('aria-checked', String(dark));
+    themeBtn.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    themeBtn.setAttribute('aria-label', themeBtn.title);
+  }
+  themeLabel();
+  themeBtn.addEventListener('click', function () {
+    root.classList.toggle('light');
+    try { localStorage.setItem('veehive-theme', root.classList.contains('light') ? 'light' : 'dark'); } catch (e) {}
+    themeLabel(); if (DATA) render();
+  });
+
+  // ---------- data ----------
+  // { generated: ISO time of the 08:00 snapshot, services: [...], rows: [[day, project, svcIdx, gross, credits], ...] }
+  var DATA = null, IDX = null;
+
+  function load(password) {
+    if (window.BILLING_MOCK) {                       // mockup only: the real page asks the function
+      return password === window.BILLING_MOCK.password
+        ? Promise.resolve(window.BILLING_MOCK.data)
+        : Promise.reject(new Error('That password is not right.'));
+    }
+    return fetch(window.BILLING_API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: password }) })
+      .catch(function () { throw new Error('Billing could not load. Check your connection and try again.'); })
+      .then(function (r) {
+        if (r.status === 401) throw new Error('That password is not right.');
+        if (!r.ok) throw new Error('Billing could not load. Try again in a minute.');
+        return r.json();
+      });
+  }
+
+  function index(d) {
+    var months = {}, maxDay = '', svcTot = {};
+    d.rows.forEach(function (r) { months[r[0].slice(0, 7)] = 1; if (r[0] > maxDay) maxDay = r[0]; svcTot[r[2]] = (svcTot[r[2]] || 0) + r[3]; });
+    // services keep one colour for good: the 7 biggest of all time get slots 1-7, the rest share Other
+    var order = Object.keys(svcTot).sort(function (a, b) { return svcTot[b] - svcTot[a]; }).map(Number);
+    var scolor = {}; order.forEach(function (si, i) { scolor[si] = i < 7 ? 'var(--s' + (i + 1) + ')' : 'var(--other)'; });
+    return { months: Object.keys(months).sort(), maxDay: maxDay, settleFrom: addDays(maxDay, -(SETTLING_DAYS - 1)),
+             svcOrder: order, svcColor: scolor };
+  }
+
+  function addDays(day, n) { var t = new Date(day + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+  function daysIn(month) { return new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0)).getUTCDate(); }
+  function addMonths(m, n) { var t = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)); return t.toISOString().slice(0, 7); }
+  function dayDiff(a, b) { return Math.round((new Date(b) - new Date(a)) / 864e5); }
+  function mLabel(m, long) { return MON[+m.slice(5, 7) - 1] + (long ? ' ' + m.slice(0, 4) : " '" + m.slice(2, 4)); }
+  function dLabel(d) { return +d.slice(8, 10) + ' ' + MON[+d.slice(5, 7) - 1]; }
+  function money(v, dp) {
+    if (Math.abs(v) < 0.005) v = 0;
+    dp = dp == null ? 2 : dp;
+    return (v < 0 ? '-$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ---------- state: one report ----------
+  var S = { from: null, to: null, group: 'project', credits: false, projects: {}, services: null };   // services null = all
+
+  function val(r) { return S.credits ? r[3] + r[4] : r[3]; }
+  function passes(r) { return S.projects[r[1]] && (!S.services || S.services[r[2]]); }
+  function periodDays() { return [S.from, S.to < IDX.maxDay ? S.to : IDX.maxDay]; }   // S.from / S.to are days
+  function dataStart() { return IDX.months[0] + '-01'; }
+  function monthEnd(m) { return m + '-' + daysIn(m); }
+  function periodLabel() {
+    var a = S.from, b = periodDays()[1], m = a.slice(0, 7);
+    if (a === b) return dLabel(a) + ' ' + a.slice(0, 4);
+    if (b.slice(0, 7) === m && a.slice(8) === '01' && (b === monthEnd(m) || b === IDX.maxDay)) return mLabel(m, true);   // a whole month (or this month so far)
+    return dLabel(a) + (a.slice(0, 4) !== b.slice(0, 4) ? ' ' + a.slice(0, 4) : '') + ' to ' + dLabel(b) + ' ' + b.slice(0, 4);
+  }
+  function groupOf(r) { return S.group === 'project' ? r[1] : S.group === 'service' ? (IDX.svcColor[r[2]] === 'var(--other)' ? 'other' : 's' + r[2]) : PBY[r[1]].kind; }
+  // the table splits Other back into real services; only the chart folds them
+  function tableGroupOf(r) { return S.group === 'service' ? 's' + r[2] : groupOf(r); }
+  function gName(k) { return S.group === 'project' ? PBY[k].name : S.group === 'kind' ? KIND[k] : k === 'other' ? 'Other services' : DATA.services[+k.slice(1)]; }
+  function gColor(k) { return S.group === 'project' ? PBY[k].color : S.group === 'kind' ? KCOLOR[k] : k === 'other' ? 'var(--other)' : IDX.svcColor[+k.slice(1)]; }
+  function gOrder() {   // bottom-to-top stacking order, fixed per entity
+    if (S.group === 'project') return STACK;
+    if (S.group === 'kind') return ['team', 'client'];
+    return IDX.svcOrder.slice(0, 7).map(function (si) { return 's' + si; }).concat(['other']);
+  }
+
+  // ---------- render ----------
+  function render() {
+    hideTip();
+    var q = quickRanges();
+    [].forEach.call($('quick').children, function (x) { var r = q[x.dataset.q]; x.setAttribute('aria-pressed', String(!!r && r[0] === S.from && r[1] === S.to)); });
+    var pd = periodDays(), first = pd[0], last = pd[1], nDays = dayDiff(first, last) + 1, daily = nDays <= DAILY_MAX;
+
+    // previous period. Starting on the 1st: the same days as many months back as the period spans
+    // (1-18 Nov vs 1-18 Oct). Any other start: the same number of days just before it.
+    var pFrom, pLast;
+    if (first.slice(8) === '01') {
+      var nM = (+last.slice(0, 4) - +first.slice(0, 4)) * 12 + (+last.slice(5, 7) - +first.slice(5, 7)) + 1;
+      var pLastM = addMonths(last.slice(0, 7), -nM);
+      pFrom = addMonths(first.slice(0, 7), -nM) + '-01';
+      pLast = pLastM + '-' + ('0' + Math.min(+last.slice(8, 10), daysIn(pLastM))).slice(-2);
+    } else { pLast = addDays(first, -1); pFrom = addDays(first, -nDays); }
+
+    var g = 0, c = 0, pg = 0, pc = 0, cells = {}, rows = {}, prevRows = {}, keys = {};
+    DATA.rows.forEach(function (r) {
+      if (!passes(r)) return;
+      var d = r[0];
+      if (d >= first && d <= last) {
+        g += r[3]; c += r[4];
+        var k = groupOf(r), bucket = daily ? d : d.slice(0, 7), ck = bucket + '|' + k;
+        cells[ck] = (cells[ck] || 0) + val(r); keys[k] = 1;
+        var tk = tableGroupOf(r), row = rows[tk] || (rows[tk] = { g: 0, c: 0 });
+        row.g += r[3]; row.c += r[4];
+      } else if (d >= pFrom && d <= pLast) {
+        pg += r[3]; pc += r[4];
+        var pk = tableGroupOf(r); prevRows[pk] = (prevRows[pk] || 0) + val(r);
+      }
+    });
+    var hasPrev = pFrom >= dataStart();
+    var prevLabel = pFrom === pLast ? dLabel(pFrom) + ' ' + pFrom.slice(0, 4) : dLabel(pFrom) + (pFrom.slice(0, 4) !== pLast.slice(0, 4) ? ' ' + pFrom.slice(0, 4) : '') + ' to ' + dLabel(pLast) + ' ' + pLast.slice(0, 4);
+
+    // header
+    var cost = S.credits ? g + c : g, prev = S.credits ? pg + pc : pg;
+    var change = hasPrev && prev ? (cost - prev) / prev * 100 : null;
+    $('head').innerHTML =
+      '<div><div class="k">' + (S.credits ? 'Cost after credits' : 'Cost') + ', ' + periodLabel() + '</div><div class="v num">' + money(cost) + '</div>' +
+        '<div class="s">' + (change == null ? 'No earlier period to compare' : '<span class="' + (change > 0 ? 'up' : 'down') + '">' + (change > 0 ? '&uarr; ' : '&darr; ') + Math.abs(change).toFixed(1) + '%</span> vs ' + prevLabel + ' (' + money(prev) + ')') + '</div></div>' +
+      '<div><div class="k">Usage cost</div><div class="v sm num">' + money(g) + '</div><div class="s">Before credits</div></div>' +
+      '<div><div class="k">Credits</div><div class="v sm num">' + money(c) + '</div><div class="s">' + (S.credits ? 'Included above' : 'Not included above') + '</div></div>' +
+      '<div><div class="k">Average per day</div><div class="v sm num">' + money(avgSettled(first, last)) + '</div><div class="s">Settled days only</div></div>';
+
+    // chart: stacked by the group, by day up to 62 days, by month beyond
+    var order = gOrder().filter(function (k) { return keys[k]; });
+    var buckets = [];
+    if (daily) for (var d = first; d <= last; d = addDays(d, 1)) buckets.push(d);
+    else IDX.months.forEach(function (m) { if (m >= first.slice(0, 7) && m <= last.slice(0, 7)) buckets.push(m); });
+    var oneMonth = first.slice(0, 7) === last.slice(0, 7);
+    var cols = buckets.map(function (bk) {
+      var segs = order.map(function (k) { return { v: cells[bk + '|' + k] || 0, color: gColor(k), name: gName(k) }; });
+      var tot = segs.reduce(function (a, s) { return a + s.v; }, 0);
+      var settling = daily && bk >= IDX.settleFrom;
+      // a month the period only partly covers says which days it holds
+      var part = daily ? '' : (bk === first.slice(0, 7) && first.slice(8) !== '01' ? ', from ' + dLabel(first) : '') +
+                              (bk === last.slice(0, 7) && last !== monthEnd(bk) ? (bk === IDX.maxDay.slice(0, 7) && last === IDX.maxDay ? ', so far' : ', to ' + dLabel(last)) : '');
+      var shown = segs.filter(function (s) { return Math.abs(s.v) >= 0.005; }).sort(function (a, b) { return b.v - a.v; });
+      return { label: daily ? (oneMonth ? String(+bk.slice(8)) : dLabel(bk)) : mLabel(bk), segs: segs, settling: settling,
+        tip: '<b>' + (daily ? dLabel(bk) + ' ' + bk.slice(0, 4) : mLabel(bk, true)) + (settling ? ', still settling' : '') + part + '</b>' +
+             shown.map(function (s) { return tipRow(s.color, esc(s.name), s.v); }).join('') + '<div class="r t"><span>Total</span><span class="num">' + money(tot) + '</span></div>' };
+    });
+    $('legend').innerHTML = order.slice().reverse().map(function (k) { return '<span><i style="background:' + gColor(k) + '"></i>' + esc(gName(k)) + '</span>'; }).join('') +
+      (cols.some(function (x) { return x.settling; }) ? '<span><i style="background:repeating-linear-gradient(45deg,var(--axis) 0 2px,transparent 2px 4px)"></i>Still settling</span>' : '');
+    bars($('chart'), cols, { label: 'Cost by ' + $('groupby').selectedOptions[0].text.toLowerCase() + ', ' + periodLabel(), h: 280, maxLabels: daily ? (oneMonth ? 31 : 12) : 14 });
+
+    // table: one row per group, sorted by subtotal, like GCP
+    var tkeys = Object.keys(rows).sort(function (a, b) { return (rows[b].g + rows[b].c) - (rows[a].g + rows[a].c); });
+    var nameCol = S.group === 'project' ? 'Project' : S.group === 'service' ? 'Service' : 'Group';
+    var tg = 0, tc = 0;
+    var h = '<thead><tr><th>' + nameCol + '</th>' + (S.group === 'project' ? '<th style="text-align:left">Google Cloud project</th>' : '') +
+      '<th>Usage cost</th><th>Credits</th><th>Subtotal</th><th>' + (hasPrev ? 'Change vs ' + dLabel(pFrom) + (pFrom === pLast ? '' : ' to ' + dLabel(pLast)) : 'Change') + '</th></tr></thead><tbody>';
+    tkeys.forEach(function (k) {
+      var r = rows[k], sub = r.g + r.c, v = S.credits ? sub : r.g, pv = prevRows[k] || 0;
+      tg += r.g; tc += r.c;
+      var ch = hasPrev && pv ? (v - pv) / pv * 100 : null;
+      var color = S.group === 'service' ? (IDX.svcColor[+k.slice(1)]) : gColor(k);
+      h += '<tr class="go" data-k="' + k + '" tabindex="0"><td><span class="dot" style="background:' + color + '"></span>' + esc(S.group === 'service' ? DATA.services[+k.slice(1)] : gName(k)) + '</td>' +
+        (S.group === 'project' ? '<td class="id">' + PBY[k].gcp + '</td>' : '') +
+        '<td class="num">' + money(r.g) + '</td><td class="num">' + money(r.c) + '</td><td class="num"><strong>' + money(sub) + '</strong></td>' +
+        '<td class="num">' + (ch == null ? '-' : '<span class="' + (ch > 0 ? 'up' : 'down') + '">' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%</span>') + '</td></tr>';
+    });
+    h += '<tr class="tot"><td>Total</td>' + (S.group === 'project' ? '<td></td>' : '') + '<td class="num">' + money(tg) + '</td><td class="num">' + money(tc) + '</td><td class="num">' + money(tg + tc) + '</td><td></td></tr></tbody>';
+    $('table').innerHTML = h;
+    $('tableNote').textContent = (S.group === 'project' ? 'Click a project to see its services.' : S.group === 'service' ? 'Click a service to see which projects use it.' : 'Click a group to see its projects.');
+    [].forEach.call($('table').querySelectorAll('tr.go'), function (tr) {
+      var drill = function () { drillInto(tr.dataset.k); };
+      tr.addEventListener('click', drill);
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') drill(); });
+    });
+    renderPickers();
+  }
+
+  function avgSettled(first, last) {
+    var end = last < IDX.settleFrom ? last : addDays(IDX.settleFrom, -1);
+    var n = dayDiff(first, end) + 1, t = 0;
+    if (n <= 0) return 0;
+    DATA.rows.forEach(function (r) { if (passes(r) && r[0] >= first && r[0] <= end) t += val(r); });
+    return t / n;
+  }
+
+  // a table row narrows the filter to it and groups by the next level, as you would in the GCP report
+  function drillInto(k) {
+    if (S.group === 'project') { setOnly(k); S.group = 'service'; }
+    else if (S.group === 'kind') { PROJECTS.forEach(function (p) { S.projects[p.id] = p.kind === k; }); S.group = 'project'; }
+    else { S.services = {}; S.services[+k.slice(1)] = true; S.group = 'project'; }
+    $('groupby').value = S.group; render();
+  }
+  function setOnly(pid) { PROJECTS.forEach(function (p) { S.projects[p.id] = p.id === pid; }); }
+
+  // ---------- pickers ----------
+  function renderPickers() {
+    var on = PROJECTS.filter(function (p) { return S.projects[p.id]; });
+    $('ddP').querySelector('summary').textContent = on.length === PROJECTS.length ? 'All projects' : on.length === 1 ? on[0].name : on.length + ' projects';
+    var sn = S.services ? Object.keys(S.services).length : 0;
+    $('ddS').querySelector('summary').textContent = !S.services ? 'All services' : sn === 1 ? DATA.services[+Object.keys(S.services)[0]] : sn + ' services';
+    [].forEach.call($('ddP').querySelectorAll('input'), function (i) { i.checked = !!S.projects[i.value]; });
+    [].forEach.call($('ddS').querySelectorAll('input'), function (i) { i.checked = !S.services || !!S.services[i.value]; });
+  }
+  function buildPickers() {
+    var h = '<div class="quick"><button type="button" data-q="all">All</button><button type="button" data-q="client">Clients only</button><button type="button" data-q="team">Team only</button></div>';
+    ['client', 'team'].forEach(function (kind) {
+      h += '<div class="kind">' + KIND[kind] + '</div>';
+      PROJECTS.filter(function (p) { return p.kind === kind; }).forEach(function (p) {
+        h += '<label><input type="checkbox" value="' + p.id + '"><i style="background:' + p.color + '"></i>' + p.name + '</label>';
+      });
+    });
+    $('ddP').querySelector('.menu').innerHTML = h;
+    $('ddP').addEventListener('change', function (e) {
+      S.projects[e.target.value] = e.target.checked;
+      if (!PROJECTS.some(function (p) { return S.projects[p.id]; })) S.projects[e.target.value] = true;   // never filter to nothing
+      render();
+    });
+    $('ddP').querySelector('.quick').addEventListener('click', function (e) {
+      var q = e.target.dataset.q; if (!q) return;
+      PROJECTS.forEach(function (p) { S.projects[p.id] = q === 'all' || p.kind === q; }); render();
+    });
+
+    var sh = '<div class="quick"><button type="button" data-q="all">All services</button></div>';
+    IDX.svcOrder.forEach(function (si) {
+      sh += '<label><input type="checkbox" value="' + si + '"><i style="background:' + IDX.svcColor[si] + '"></i>' + esc(DATA.services[si]) + '</label>';
+    });
+    $('ddS').querySelector('.menu').innerHTML = sh;
+    $('ddS').addEventListener('change', function (e) {
+      var si = +e.target.value;
+      if (!S.services) { S.services = {}; IDX.svcOrder.forEach(function (x) { S.services[x] = true; }); }
+      if (e.target.checked) S.services[si] = true; else delete S.services[si];
+      var n = Object.keys(S.services).length;
+      if (n === 0) S.services[si] = true;
+      if (n === IDX.svcOrder.length) S.services = null;
+      render();
+    });
+    $('ddS').querySelector('.quick').addEventListener('click', function (e) { if (e.target.dataset.q) { S.services = null; render(); } });
+    // one menu open at a time; a click outside closes it
+    document.addEventListener('click', function (e) {
+      [$('ddP'), $('ddS')].forEach(function (dd) { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+    });
+  }
+
+  // ----- stacked bar chart -----
+  function niceMax(v) {
+    if (v <= 0) return 1;
+    var p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+  }
+  function bars(el, cols, opts) {
+    var W = 900, H = opts.h || 260, L = 58, R = 6, T = 10, B = 26;
+    var max = niceMax(Math.max.apply(null, cols.map(function (c) { return c.segs.reduce(function (a, s) { return a + Math.max(0, s.v); }, 0); }).concat([0])));
+    var pw = W - L - R, ph = H - T - B, step = pw / Math.max(cols.length, 1);
+    var bw = Math.max(2, Math.min(46, step * 0.66));
+    var y = function (v) { return T + ph - (v / max) * ph; };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opts.label) + '">' +
+      '<defs><pattern id="settle" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--settle)" stroke-width="2.5"/></pattern></defs>';
+    for (var i = 0; i <= 4; i++) {
+      var gv = max * i / 4, gy = y(gv);
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '" stroke="var(--grid)"/>' +
+             '<text x="' + (L - 8) + '" y="' + (gy + 3.5) + '" text-anchor="end">' + money(gv, gv % 1 ? (max < 10 ? 2 : 1) : 0) + '</text>';
+    }
+    var every = Math.ceil(cols.length / (opts.maxLabels || 14));
+    cols.forEach(function (c, i) {
+      var cx = L + step * i + step / 2, x0 = cx - bw / 2, acc = 0, segs = '';
+      var vis = c.segs.filter(function (s) { return s.v > 0; }), gapPx = bw >= 6 ? 2 : 0;
+      vis.forEach(function (s, j) {
+        var gap = j > 0 ? gapPx : 0;                     // 2px surface gap between stacked segments
+        var y1 = y(acc + s.v), y0 = y(acc) - gap, h = Math.max(0, y0 - y1);
+        var top = j === vis.length - 1, r = Math.min(4, h / 2, bw / 2);
+        segs += top
+          ? '<path d="M' + x0 + ',' + y0 + 'V' + (y1 + r) + 'Q' + x0 + ',' + y1 + ' ' + (x0 + r) + ',' + y1 + 'H' + (x0 + bw - r) + 'Q' + (x0 + bw) + ',' + y1 + ' ' + (x0 + bw) + ',' + (y1 + r) + 'V' + y0 + 'Z" fill="' + s.color + '"/>'
+          : '<rect x="' + x0 + '" y="' + y1 + '" width="' + bw + '" height="' + h + '" fill="' + s.color + '"/>';
+        acc += s.v;
+      });
+      if (c.settling && acc > 0) segs += '<rect x="' + x0 + '" y="' + y(acc) + '" width="' + bw + '" height="' + (y(0) - y(acc)) + '" fill="url(#settle)"/>';
+      svg += '<g>' + segs + '</g><rect class="hit" data-i="' + i + '" tabindex="0" x="' + (L + step * i) + '" y="' + T + '" width="' + step + '" height="' + ph + '" fill="transparent"></rect>';
+      if (i % every === 0) svg += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle">' + c.label + '</text>';
+    });
+    el.innerHTML = svg + '</svg>';
+    [].forEach.call(el.querySelectorAll('.hit'), function (h) {
+      var c = cols[+h.dataset.i], show = function (e) { tip(c.tip, e, h); };
+      h.addEventListener('mousemove', show); h.addEventListener('focus', show);
+      h.addEventListener('mouseleave', hideTip); h.addEventListener('blur', hideTip);
+    });
+  }
+  function tip(html, e, el) {
+    var t = $('tip'); t.innerHTML = html; t.classList.add('on');
+    var x, y;
+    if (e && e.clientX) { x = e.clientX + 14; y = e.clientY + 14; }
+    else { var r = el.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + 20; }
+    var w = t.offsetWidth, h = t.offsetHeight;
+    if (x + w > innerWidth - 8) x = x - w - 28;
+    if (y + h > innerHeight - 8) y = innerHeight - h - 8;
+    t.style.left = x + 'px'; t.style.top = y + 'px';
+  }
+  function hideTip() { $('tip').classList.remove('on'); }
+  function tipRow(color, name, v) {
+    return '<div class="r"><span><i style="background:' + color + '"></i>' + name + '</span><span class="num">' + money(v) + '</span></div>';
+  }
+
+  // ---------- time range ----------
+  function quickRanges() {   // exact days, ending on the newest day in the data
+    var end = IDX.maxDay, cur = end.slice(0, 7), prev = addMonths(cur, -1), start = dataStart();
+    var m3 = addMonths(cur, -2) + '-01';
+    return { this: [cur + '-01', end], last: prev + '-01' >= start ? [prev + '-01', monthEnd(prev)] : null,
+             '3m': [m3 > start ? m3 : start, end], all: [start, end] };
+  }
+  function setRange(from, to) {
+    var lo = dataStart(), hi = IDX.maxDay, clamp = function (d) { return d < lo ? lo : d > hi ? hi : d; };
+    from = clamp(from || lo); to = clamp(to || hi);
+    if (from > to) { var t = from; from = to; to = t; }
+    S.from = from; S.to = to; $('from').value = from; $('to').value = to; render();
+  }
+
+  function setup() {
+    PROJECTS.forEach(function (p) { S.projects[p.id] = true; });
+    ['from', 'to'].forEach(function (id) { $(id).min = dataStart(); $(id).max = IDX.maxDay; });
+    var r0 = quickRanges().this; S.from = r0[0]; S.to = r0[1]; $('from').value = S.from; $('to').value = S.to;   // GCP opens on this month
+    // a typed-in day applies when complete; a From after To, or To before From, moves the other end with it
+    $('from').addEventListener('change', function () { if (this.value) setRange(this.value, this.value > S.to ? this.value : S.to); });
+    $('to').addEventListener('change', function () { if (this.value) setRange(this.value < S.from ? this.value : S.from, this.value); });
+    $('quick').addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; var r = quickRanges()[x.dataset.q]; if (r) setRange(r[0], r[1]); });
+    $('groupby').addEventListener('change', function () { S.group = this.value; render(); });
+    $('credits').addEventListener('change', function () { S.credits = this.checked; render(); });
+    buildPickers();
+    stamp();
+  }
+  function stamp() {
+    var gen = DATA.generated ? new Date(DATA.generated) : null;
+    $('stamp').textContent = gen ? 'Updated ' + gen.toLocaleString('en-GB', { timeZone: 'Asia/Dubai', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' Dubai time. The last 3 days are still settling and will rise a little.' : '';
+  }
+
+  function open(d) {
+    DATA = d; IDX = index(d);
+    $('gate').hidden = true; $('app').hidden = false;
+    setup(); render();
+  }
+
+  // A saved password skips the gate. The data is kept in this tab too, so a reload draws at once
+  // and then checks quietly for the 08:00 snapshot.
+  var PW_KEY = 'veehive-billing-pw', DATA_KEY = 'veehive-billing-data';
+  function store(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
+  function stored(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function keep(d) { store(DATA_KEY, JSON.stringify(d)); }
+  function showGate() { store(PW_KEY, null); store(DATA_KEY, null); $('app').hidden = true; $('gate').hidden = false; $('pw').focus(); }
+  function refresh(d) {   // newer snapshot while the page is open
+    if (d.generated === DATA.generated) return;
+    keep(d); DATA = d; IDX = index(d);
+    ['from', 'to'].forEach(function (id) { $(id).max = IDX.maxDay; });
+    stamp(); render();   // ponytail: a service that is new today joins the Services picker on the next reload
+  }
+  var saved = stored(PW_KEY), cached = null;
+  try { cached = JSON.parse(stored(DATA_KEY)); } catch (e) {}
+  if (saved && cached && cached.rows) {
+    open(cached);
+    load(saved).then(refresh, function (err) { if (/password/.test(err.message)) showGate(); });   // offline: keep what we have
+  } else if (saved) {
+    load(saved).then(function (d) { keep(d); open(d); }, showGate);
+  } else {
+    $('gate').hidden = false;
+  }
+
+  $('eye').addEventListener('click', function () {
+    var show = $('pw').type === 'password';
+    $('pw').type = show ? 'text' : 'password';
+    this.setAttribute('aria-pressed', String(show));
+    this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    $('pw').focus();
+  });
+
+  $('gateForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pw = $('pw').value; $('gateErr').textContent = '';
+    load(pw).then(function (d) { store(PW_KEY, pw); keep(d); open(d); },
+                  function (err) { $('gateErr').textContent = err.message; });
+  });
+})();
+</script>
+</body>
+</html>

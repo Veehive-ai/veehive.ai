@@ -1814,7 +1814,12 @@
            particular. Unfix it (scrolls away with the hero instead) and cut
            the blur radius and animation on small screens. */
         @media (max-width: 640px) {
-            .ambient-bg { position: absolute; }
+            /* .ambient-bg is a direct child of <body>, not the hero, so
+               plain `position: absolute` (no positioned ancestor) stretches
+               its inset-0 box to the whole document instead of one screen,
+               flinging the orbs far down the page. Pin its height so it
+               only covers the first viewport, same as the fixed version did. */
+            .ambient-bg { position: absolute; height: 100vh; }
             .ambient-orb { animation: none; filter: blur(40px); }
         }
 

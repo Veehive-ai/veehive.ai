@@ -2437,8 +2437,11 @@
         <div class="ambient-orb absolute top-[-20%] left-[10%] w-[600px] h-[600px] rounded-full blur-[150px] animate-pulse-glow" style="background: var(--orb-primary);"></div>
         <div class="ambient-orb absolute bottom-[-10%] right-[5%] w-[500px] h-[500px] rounded-full blur-[130px] animate-pulse-glow" style="background: var(--orb-primary-sm); animation-delay:2s;"></div>
         <div class="ambient-orb absolute top-[40%] right-[30%] w-[300px] h-[300px] rounded-full blur-[100px] animate-pulse-glow" style="background: var(--orb-accent); animation-delay:4s;"></div>
-        <div class="absolute inset-0 dot-pattern opacity-40"></div>
     </div>
+    <!-- Dot texture: cheap (no blur, no animation), so it always stays a
+         fixed full-page layer — unlike .ambient-bg it isn't the mobile
+         Safari perf problem and must not be clipped to one screen height. -->
+    <div class="fixed inset-0 dot-pattern opacity-40 pointer-events-none" aria-hidden="true"></div>
 
     <!-- ═══════════════════════════════════════ -->
     <!-- NAVIGATION -->

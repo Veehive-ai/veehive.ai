@@ -1808,21 +1808,6 @@
         /* Light mode: ambient orbs become warm washes */
         html.light .ambient-orb { opacity: 0.6; }
 
-        /* These orbs sit in a fixed, full-viewport layer and never leave the
-           screen, so their large blur radius gets recomputed on every scroll
-           frame for the whole page — expensive on mobile Safari in
-           particular. Unfix it (scrolls away with the hero instead) and cut
-           the blur radius and animation on small screens. */
-        @media (max-width: 640px) {
-            /* .ambient-bg is a direct child of <body>, not the hero, so
-               plain `position: absolute` (no positioned ancestor) stretches
-               its inset-0 box to the whole document instead of one screen,
-               flinging the orbs far down the page. Pin its height so it
-               only covers the first viewport, same as the fixed version did. */
-            .ambient-bg { position: absolute; height: 100vh; }
-            .ambient-orb { animation: none; filter: blur(40px); }
-        }
-
         /* Smooth transition on everything theme-related */
         *, *::before, *::after {
             transition-property: background-color, border-color, color, box-shadow, opacity;
@@ -2433,15 +2418,12 @@
     <nav class="vh-scrollspy" id="scrollspy" aria-label="Section navigation"></nav>
 
     <!-- Ambient background -->
-    <div class="ambient-bg fixed inset-0 pointer-events-none" aria-hidden="true">
+    <div class="fixed inset-0 pointer-events-none" aria-hidden="true">
         <div class="ambient-orb absolute top-[-20%] left-[10%] w-[600px] h-[600px] rounded-full blur-[150px] animate-pulse-glow" style="background: var(--orb-primary);"></div>
         <div class="ambient-orb absolute bottom-[-10%] right-[5%] w-[500px] h-[500px] rounded-full blur-[130px] animate-pulse-glow" style="background: var(--orb-primary-sm); animation-delay:2s;"></div>
         <div class="ambient-orb absolute top-[40%] right-[30%] w-[300px] h-[300px] rounded-full blur-[100px] animate-pulse-glow" style="background: var(--orb-accent); animation-delay:4s;"></div>
+        <div class="absolute inset-0 dot-pattern opacity-40"></div>
     </div>
-    <!-- Dot texture: cheap (no blur, no animation), so it always stays a
-         fixed full-page layer — unlike .ambient-bg it isn't the mobile
-         Safari perf problem and must not be clipped to one screen height. -->
-    <div class="fixed inset-0 dot-pattern opacity-40 pointer-events-none" aria-hidden="true"></div>
 
     <!-- ═══════════════════════════════════════ -->
     <!-- NAVIGATION -->

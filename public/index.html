@@ -1808,6 +1808,25 @@
         /* Light mode: ambient orbs become warm washes */
         html.light .ambient-orb { opacity: 0.6; }
 
+        /* Touch devices (iOS Safari in particular): a large animated blur()
+           inside a fixed, full-page layer gets re-filtered every scroll
+           frame. The box itself (fixed inset-0, no height/position change)
+           stays exactly as-is — no seams, no pinch-zoom glitch, orbs still
+           masked by the footer at the bottom of the page like before.
+           Only the expensive part is swapped: blur becomes a static radial
+           mask that paints once, and the animation (which was the only
+           thing keeping opacity below 1) is replaced with a fixed opacity
+           so removing it doesn't make the orb brighter. */
+        @media (max-width: 640px), (hover: none) {
+            .ambient-orb {
+                animation: none;
+                filter: none;
+                opacity: 0.55;
+                -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+                        mask-image: radial-gradient(closest-side, #000, transparent);
+            }
+        }
+
         /* Smooth transition on everything theme-related */
         *, *::before, *::after {
             transition-property: background-color, border-color, color, box-shadow, opacity;

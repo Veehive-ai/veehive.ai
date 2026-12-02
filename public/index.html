@@ -547,6 +547,11 @@
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
         @keyframes pulse-glow { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.7; } }
         @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        /* Paint-triggering loops (background-position/filter) keep repainting forever
+           even off-screen on a long page; pause them once scrolled away. */
+        .pause-offscreen.is-offscreen {
+            animation-play-state: paused;
+        }
         @keyframes draw-line { from { width: 0; } to { width: 100%; } }
         @keyframes flow-pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; } }
 
@@ -970,7 +975,7 @@
             --badge: calc(var(--R) * 0.34);   /* node cell ø */
             --node-w: calc(var(--R) * 0.64);
             --step: 46.667deg;                /* 280deg over six gaps */
-            --over: 92px;                     /* how far a label hangs past its bee */
+            --over: 108px;                    /* how far a label hangs past its bee, clear of the ring */
             /* Nothing sits in the open wedge, so the ring needs less room
                below its centre than above it: the centre is placed, not
                assumed to be halfway down. */
@@ -980,74 +985,22 @@
             height: calc(var(--cy) + var(--R) * 0.766 + var(--badge) * 0.5 + var(--over) + 8px);
         }
 
-        /* Light, not wires: each beam is a curved path bowing out toward the
-           ring (control point pulled outward along its own radius) rather
-           than a straight spoke, faded to nothing at both ends by one shared
-           radial gradient centered on the hub. */
+        /* One static ring: the quiet track the seven cells sit on. No beams,
+           no travelling light, no hover reveal, no breathing — just the line,
+           dashed, drawn in real measured pixels by JS (see below) rather
+           than stretched from a unit circle, so the dash pattern never
+           thins to invisible on the ellipse's non-uniform Rx/R ratio. */
         .wf-wires {
             position: absolute; left: 50%; top: var(--cy);
             width: calc(2 * var(--Rx)); height: calc(2 * var(--R));
             transform: translate(-50%, -50%);
             overflow: visible; pointer-events: none;
         }
-        .wf-beam {
-            fill: none; stroke: url(#wfBeamFade); stroke-width: 1.4;
-            stroke-linecap: round; vector-effect: non-scaling-stroke;
-            opacity: 0; transition: opacity 0.35s ease;
-        }
-        /* The track stays invisible at rest — only the traveling pulse shows,
-           like a firefly rather than a wire. Hovering (or focusing) a cell,
-           or the hub itself, lights its own track so the connection is there
-           on demand instead of drawn across the page at all times. */
-        .wf-orbit__stage:has(> div:nth-of-type(2) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(1) { opacity: 0.6; }
-        .wf-orbit__stage:has(> div:nth-of-type(3) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(2) { opacity: 0.6; }
-        .wf-orbit__stage:has(> div:nth-of-type(4) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(3) { opacity: 0.6; }
-        .wf-orbit__stage:has(> div:nth-of-type(5) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(4) { opacity: 0.6; }
-        .wf-orbit__stage:has(> div:nth-of-type(6) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(5) { opacity: 0.6; }
-        .wf-orbit__stage:has(> div:nth-of-type(7) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(6) { opacity: 0.6; }
-        .wf-orbit__stage:has(> div:nth-of-type(8) a:is(:hover,:focus-visible)) .wf-beam:nth-of-type(7) { opacity: 0.6; }
-        .wf-orbit__stage:has(.wf-orbit__hub a:is(:hover,:focus-visible)) .wf-beam { opacity: 0.4; }
-        /* The ring itself stays put — a quiet track showing the cells orbit
-           the hub — breathing gently so it never reads as a flat, static line. */
         .wf-ring {
-            fill: none; stroke: rgba(255,255,255,0.3); stroke-width: 1.2;
-            stroke-dasharray: 2 6; vector-effect: non-scaling-stroke;
-            filter: drop-shadow(0 0 1px rgba(107,130,255,0.5));
-            animation: wfRingBreathe 4s ease-in-out infinite;
+            fill: none; stroke: rgba(255,255,255,0.32); stroke-width: 1.4;
+            stroke-dasharray: 2.5 6; stroke-linecap: round;
         }
-        html.light .wf-ring { stroke: rgba(15,26,32,0.24); filter: drop-shadow(0 0 1px rgba(59,91,255,0.35)); }
-        @keyframes wfRingBreathe {
-            0%, 100% { opacity: 0.7; filter: drop-shadow(0 0 1px rgba(107,130,255,0.4)); }
-            50% { opacity: 1; filter: drop-shadow(0 0 3px rgba(107,130,255,0.8)); }
-        }
-        /* The traveling point of light each beam carries back and forth; its
-           own <animate> never stops, so opacity (not display) is what shows or
-           hides it — toggling display would desync it from its SMIL timeline
-           and leave it stuck after the first hover. A wrapping <g> carries the
-           fade so the circle's own opacity animation keeps running underneath. */
-        .wf-pulse-wrap { opacity: 0; transition: opacity 0.4s ease; }
-        .wf-pulse {
-            fill: #fff;
-            filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px #8ea2ff);
-        }
-        .wf-orbit__stage:has(> div:nth-of-type(2) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(1) { opacity: 1; }
-        .wf-orbit__stage:has(> div:nth-of-type(3) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(2) { opacity: 1; }
-        .wf-orbit__stage:has(> div:nth-of-type(4) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(3) { opacity: 1; }
-        .wf-orbit__stage:has(> div:nth-of-type(5) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(4) { opacity: 1; }
-        .wf-orbit__stage:has(> div:nth-of-type(6) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(5) { opacity: 1; }
-        .wf-orbit__stage:has(> div:nth-of-type(7) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(6) { opacity: 1; }
-        .wf-orbit__stage:has(> div:nth-of-type(8) a:is(:hover,:focus-visible)) .wf-pulse-wrap:nth-of-type(7) { opacity: 1; }
-        .wf-orbit__stage:has(.wf-orbit__hub a:is(:hover,:focus-visible)) .wf-pulse-wrap { opacity: 1; }
-        /* Hovering (or focusing) any cell lights up both ends of its link —
-           the cell's own badge glow brightens via :hover already; this brightens
-           the hub's glow to match, so the connection reads at both ends. */
-        .wf-orbit__hub .workforce-badge::before { transition: opacity 0.4s ease, transform 0.4s ease; }
-        .wf-orbit__stage:has(.wf-node a:is(:hover,:focus-visible)) .wf-orbit__hub .workforce-badge::before { opacity: 0.7; transform: scale(1.15); }
-        @media (prefers-reduced-motion: reduce) {
-            .wf-beam { transition: none; opacity: 1; }
-            .wf-ring { animation: none; }
-            .wf-pulse-wrap { opacity: 0; }
-        }
+        html.light .wf-ring { stroke: rgba(15,26,32,0.26); }
 
         /* Hub — its bee dead centre, its label hanging into the open wedge. */
         .wf-orbit__hub {
@@ -1060,16 +1013,6 @@
         /* Capped to well inside the wedge, so a longer line wraps rather than
            reaching a spoke. */
         .wf-orbit__hub .workforce-role { max-width: calc(var(--R) * 0.4); margin-top: 5px; }
-        .wf-orbit__hub .workforce-badge::after {
-            content: ''; position: absolute; inset: -10px;
-            border-radius: 50%; border: 1px solid rgba(236,72,153,0.45); opacity: 0;
-        }
-        .wf-orbit.visible .wf-orbit__hub .workforce-badge::after { animation: wfPing 3s ease-out 0.9s infinite; }
-        @keyframes wfPing {
-            0%   { opacity: 0.7; transform: scale(0.9); }
-            55%  { opacity: 0; transform: scale(1.7); }
-            100% { opacity: 0; transform: scale(1.7); }
-        }
 
         /* Cell — one index places it: the angle, the point on the ring, and
            the margin that puts its bee (not its text) on that point. */
@@ -2587,7 +2530,7 @@
             <div class="hero-copy">
                 <!-- Status badge -->
                 <div class="animate-fade-up mb-8">
-                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/[0.08] bg-white/[0.03] shimmer-badge">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/[0.08] bg-white/[0.03] shimmer-badge pause-offscreen">
                         <span class="relative flex h-2 w-2">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3B5BFF] opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-[#3B5BFF]"></span>
@@ -3156,37 +3099,11 @@
 
             <div class="reveal wf-orbit">
                 <div class="wf-orbit__stage">
-                    <svg class="wf-wires" viewBox="-100 -100 200 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <defs>
-                            <radialGradient id="wfBeamFade" cx="0" cy="0" r="92" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#6B82FF" stop-opacity="0"/>
-                                <stop offset="22%" stop-color="#6B82FF" stop-opacity="0.65"/>
-                                <stop offset="82%" stop-color="#6B82FF" stop-opacity="0.65"/>
-                                <stop offset="100%" stop-color="#6B82FF" stop-opacity="0"/>
-                            </radialGradient>
-                        </defs>
-                        <path class="wf-beam" d="M0,0 Q-35.8,42.7 -51.2,61.0"/>
-                        <path class="wf-beam" d="M0,0 Q-57.9,3.4 -82.7,4.8"/>
-                        <path class="wf-beam" d="M0,0 Q-41.0,-38.6 -58.5,-55.2"/>
-                        <path class="wf-beam" d="M0,0 Q0,-53.2 0,-76.0"/>
-                        <path class="wf-beam" d="M0,0 Q41.0,-38.6 58.5,-55.2"/>
-                        <path class="wf-beam" d="M0,0 Q57.9,3.4 82.7,4.8"/>
-                        <path class="wf-beam" d="M0,0 Q35.8,42.7 51.2,61.0"/>
-                        <!-- The orbit itself — the 280deg arc the seven cells sit
-                             on, leaving the same bottom wedge open for Kel's label. -->
-                        <path class="wf-ring" d="M-64.3,76.6 A100,100 0 1 1 64.3,76.6"/>
-
-                        <!-- One point of light per beam: it eases out to the bee,
-                             rests, eases back to Kel, rests again — fading in and
-                             out at each end rather than snapping direction, so it
-                             reads as a slow, deliberate drift, not a bounce. -->
-                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q-35.8,42.7 -51.2,61.0"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
-                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q-57.9,3.4 -82.7,4.8"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
-                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q-41.0,-38.6 -58.5,-55.2"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
-                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q0,-53.2 0,-76.0"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
-                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q41.0,-38.6 58.5,-55.2"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
-                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q57.9,3.4 82.7,4.8"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
-                        <g class="wf-pulse-wrap"><circle class="wf-pulse" r="2.5"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.42;0.58;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.2 1;0 0 1 1;0.45 0 0.2 1;0 0 1 1" path="M0,0 Q35.8,42.7 51.2,61.0"/><animate attributeName="opacity" dur="7s" begin="0s" repeatCount="indefinite" values="0;0.8;0.8;0;0;0.8;0.8;0;0" keyTimes="0;0.08;0.34;0.42;0.58;0.66;0.92;0.96;1" calcMode="linear"/></circle></g>
+                    <svg class="wf-wires" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+                        <!-- The orbit itself — a full loop, so AK and Taj (its two
+                             closest neighbours at the bottom) connect to each
+                             other too, not just to the cell on their other side. -->
+                        <ellipse class="wf-ring" cx="0" cy="0" rx="100" ry="100"/>
                     </svg>
 
                     <div class="wf-orbit__hub">
@@ -4012,6 +3929,54 @@
             });
         }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Pause paint-heavy looping animations while their section is off-screen
+        const perfObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+            });
+        }, { rootMargin: '200px 0px' });
+        document.querySelectorAll('.pause-offscreen').forEach(el => perfObserver.observe(el));
+
+        // Workforce ring: drawn from the cells' own measured positions rather
+        // than stretched from a unit circle, so the dashed stroke renders at
+        // true scale everywhere instead of thinning to invisible wherever the
+        // ellipse's Rx/R ratio is most extreme.
+        function layoutWfRing() {
+            const stage = document.querySelector('.wf-orbit__stage');
+            if (!stage) return;
+            const hub = stage.querySelector('.wf-orbit__hub .workforce-badge');
+            const nodes = stage.querySelectorAll('.wf-node .workforce-badge');
+            const svg = stage.querySelector('.wf-wires');
+            const ring = stage.querySelector('.wf-ring');
+            if (!hub || nodes.length < 7 || !svg || !ring) return;
+            const center = (el) => {
+                const r = el.getBoundingClientRect();
+                return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+            };
+            const origin = center(hub);
+            const top = center(nodes[3]);  // "Your apps" — straight above the hub
+            const ak = center(nodes[0]);
+            const taj = center(nodes[6]);
+            const R = origin.y - top.y;
+            const deg = Math.PI / 180, a0 = 130 * deg, a6 = 50 * deg;
+            const Rx = ((ak.x - origin.x) / Math.cos(a0) + (taj.x - origin.x) / Math.cos(a6)) / 2;
+            if (!(R > 1) || !(Rx > 1)) return;
+            // Tuck the ring in just enough to pass behind every badge rather
+            // than poke past its edge (the badge itself isn't stretched by
+            // the ellipse, so the inset is a flat px amount, not a percentage).
+            const inset = nodes[0].getBoundingClientRect().width * 0.42;
+            const ringRx = Rx - inset, ringR = R - inset;
+            svg.setAttribute('viewBox', `${-Rx} ${-R} ${2 * Rx} ${2 * R}`);
+            ring.setAttribute('rx', ringRx.toFixed(2));
+            ring.setAttribute('ry', ringR.toFixed(2));
+        }
+        layoutWfRing();
+        window.addEventListener('load', layoutWfRing);
+        const wfStage = document.querySelector('.wf-orbit__stage');
+        if (wfStage && 'ResizeObserver' in window) {
+            new ResizeObserver(() => requestAnimationFrame(layoutWfRing)).observe(wfStage);
+        }
 
         // Theme toggle
         function toggleTheme() {

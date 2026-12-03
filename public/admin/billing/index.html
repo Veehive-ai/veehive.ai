@@ -219,7 +219,7 @@ tr.tot td{font-weight:700;border-bottom:0}
   var PROJECTS = [
     { id: 'crm-qc',   name: 'CRM-QC',   kind: 'client', gcp: 'crm-qc, crm-qc-staging-489707, staging slice of snapapro-vp' },
     { id: 'aerodocs', name: 'AeroDocs', kind: 'client', gcp: 'jetaviation-aerodocs' },
-    { id: 'veracis',  name: 'Veracis',  kind: 'client', gcp: 'veracis-500908' },
+    { id: 'veracis',  name: 'Veracis',  kind: 'client', gcp: 'veracis-500908 + Azure (Certavixx)' },
     { id: 'mpliphi',  name: 'Mpliphi',  kind: 'team',   gcp: 'mpliphi' },
     { id: 'snapapro', name: 'SnapaPro', kind: 'team',   gcp: 'snapapro-vp, less the CRM-QC slice' },
     { id: 'hivelink', name: 'HiveLink', kind: 'team',   gcp: 'veehive-link' },
@@ -394,7 +394,7 @@ tr.tot td{font-weight:700;border-bottom:0}
     var tkeys = Object.keys(rows).sort(function (a, b) { return (rows[b].g + rows[b].c) - (rows[a].g + rows[a].c); });
     var nameCol = S.group === 'project' ? 'Project' : S.group === 'service' ? 'Service' : 'Group';
     var tg = 0, tc = 0;
-    var h = '<thead><tr><th>' + nameCol + '</th>' + (S.group === 'project' ? '<th style="text-align:left">Google Cloud project</th>' : '') +
+    var h = '<thead><tr><th>' + nameCol + '</th>' + (S.group === 'project' ? '<th style="text-align:left">Cloud account</th>' : '') +
       '<th>Usage cost</th><th>Credits</th><th>Subtotal</th><th>' + (hasPrev ? 'Change vs ' + dLabel(pFrom) + (pFrom === pLast ? '' : ' to ' + dLabel(pLast)) : 'Change') + '</th></tr></thead><tbody>';
     tkeys.forEach(function (k) {
       var r = rows[k], sub = r.g + r.c, v = S.credits ? sub : r.g, pv = prevRows[k] || 0;

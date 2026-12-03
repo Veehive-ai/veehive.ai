@@ -3,7 +3,6 @@ import gzip
 import hmac
 import json
 import os
-import re
 import time
 
 import functions_framework
@@ -17,9 +16,6 @@ START = "2026-01-01"
 OLD = ("unified-chess-449404-n1.billingdata.gcp_billing_export_resource_v1_0145D3_B89C7B_F40EBA", "us-central1")
 NEW = ("snapapro-vp.billing_export.gcp_billing_export_resource_v1_0145D3_B89C7B_F40EBA", "US")
 ALLOWED_ORIGINS = {"https://veehive.ai", "https://www.veehive.ai"}
-# Firebase preview channels of the same site, so a page change can be checked before it goes live.
-# They still need the team password; this only lets the browser make the call.
-PREVIEW_ORIGIN = re.compile(r"https://veehivewebsite--[a-z0-9-]+\.web\.app")
 SNAPSHOT = os.environ.get("SNAPSHOT_BLOB", "snapshot.json")  # a test deploy writes elsewhere
 
 # One row per Dubai day x project x service, gross cost and credits (credits are negative).
@@ -138,7 +134,7 @@ def api(request):
     """Public. veehive.ai posts the team password; a right one gets snapshot.json."""
     origin = request.headers.get("Origin", "")
     headers = {"Vary": "Origin"}
-    if origin in ALLOWED_ORIGINS or PREVIEW_ORIGIN.fullmatch(origin):
+    if origin in ALLOWED_ORIGINS:
         headers.update({"Access-Control-Allow-Origin": origin,
                         "Access-Control-Allow-Methods": "POST, OPTIONS",
                         "Access-Control-Allow-Headers": "Content-Type",

@@ -327,9 +327,10 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
   }
   // a project's (or platform's) first day with cost, ever; with a platform filter, the project's first day on that platform
   function sinceKey(k) { return S.group === 'project' ? (S.platform ? k + '|' + S.platform : k) : S.group === 'platform' ? k : null; }
+  // a start date is shown only when it falls inside the chosen range, so it never reads as the range itself
   function since(key) {
-    var d = key && IDX.first[key];
-    return d ? dLabel(d) + ' ' + d.slice(0, 4) : '-';   // always with the year
+    var d = key && IDX.first[key], pd = periodDays();
+    return d && d >= pd[0] && d <= pd[1] ? dLabel(d) + ' ' + d.slice(0, 4) : '';   // always with the year
   }
   // projects (and a project's extra platforms) whose first cost falls in this bar
   function startsIn(bk, daily) {
@@ -472,7 +473,8 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
     });
     $('legend').innerHTML = order.slice().reverse().map(function (k) {
         var sk = sinceKey(k);
-        return '<span><i style="background:' + gColor(k) + '"></i>' + esc(gName(k)) + (sk ? '<em class="since">since ' + since(sk) + '</em>' : '') + '</span>';
+        var st = since(sk);
+        return '<span><i style="background:' + gColor(k) + '"></i>' + esc(gName(k)) + (st ? '<em class="since">started ' + st + '</em>' : '') + '</span>';
       }).join('') +
       (cols.some(function (x) { return x.settling; }) ? '<span><i style="background:repeating-linear-gradient(45deg,var(--axis) 0 2px,transparent 2px 4px)"></i>Still settling</span>' : '');
     bars($('chart'), cols, { label: 'Cost by ' + $('groupby').selectedOptions[0].text.toLowerCase() + ', ' + periodLabel(), h: 280, maxLabels: daily ? (oneMonth ? 31 : 12) : 14 });
@@ -485,9 +487,12 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
       var ch = hasPrev && pv ? (v - pv) / pv * 100 : null;
       return '<td class="num">' + (ch == null ? '-' : '<span class="' + (ch > 0 ? 'up' : 'down') + '">' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%</span>') + '</td>';
     };
-    var showSince = S.group === 'project' || S.group === 'platform';
+    // the Started column appears only when something in view started inside the range
+    var showSince = (S.group === 'project' || S.group === 'platform') && tkeys.some(function (k) {
+      return since(sinceKey(k)) || (S.group === 'project' && !S.platform && PLATS.some(function (pl) { return rows[k].pl[pl] && since(k + '|' + pl); }));
+    });
     var h = '<thead><tr><th>' + nameCol + '</th>' + (S.group === 'project' ? '<th style="text-align:left">Cloud account</th>' : '') +
-      (showSince ? '<th style="text-align:left">Since</th>' : '') +
+      (showSince ? '<th style="text-align:left">Started</th>' : '') +
       '<th>Usage cost</th><th>Credits</th><th>Subtotal</th><th>' + (hasPrev ? 'Change vs ' + dLabel(pFrom) + (pFrom === pLast ? '' : ' to ' + dLabel(pLast)) : 'Change') + '</th></tr></thead><tbody>';
     tkeys.forEach(function (k) {
       var r = rows[k], sub = r.g + r.c, v = S.credits ? sub : r.g;

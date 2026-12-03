@@ -165,6 +165,21 @@ tbody tr.go:hover td{background:var(--vh-color-surface-raised)}
 tr.tot td{font-weight:700;border-bottom:0}
 .dot{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:8px;vertical-align:1px}
 .sub{color:var(--vh-color-text-muted);font-size:var(--vh-text-sm);margin-top:10px}
+
+/* cloud platforms: shown only when more than one is in view */
+:root{--pl-gcp:#8394AD;--pl-azure:#d95926}   /* GCP grey-blue: clear of HiveLink blue */
+html.light{--pl-gcp:#55657D;--pl-azure:#eb6834}
+.tag{font-family:var(--vh-font-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:1px 5px;margin-left:7px;
+  border-radius:4px;border:1px solid var(--vh-color-border-hover);color:var(--vh-color-text-muted);vertical-align:1px;white-space:nowrap}
+.plats{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:var(--vh-color-text-muted)}
+.plats .k{font-family:var(--vh-font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.plats .bar{flex:1;min-width:160px;max-width:420px;height:8px;border-radius:4px;overflow:hidden;display:flex;gap:2px}
+.plats .bar i{display:block;height:100%}
+.plats span i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.plats b{color:var(--vh-color-text);font-weight:600}
+tbody tr.pl td{background:var(--vh-color-surface);font-size:12.5px;color:var(--vh-color-text-muted);padding-top:6px;padding-bottom:6px}
+tbody tr.pl td:first-child{padding-left:34px}
+tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
 </style>
 </head>
 <body>
@@ -195,7 +210,9 @@ tr.tot td{font-weight:700;border-bottom:0}
     <label class="f"><span>From</span><input type="date" id="from" required></label>
     <label class="f"><span>To</span><input type="date" id="to" required></label>
     <label class="f"><span>Group by</span><select id="groupby">
-      <option value="project">Project</option><option value="service">Service</option><option value="kind">Clients and team</option></select></label>
+      <option value="project">Project</option><option value="service">Service</option><option value="platform">Platform</option><option value="kind">Clients and team</option></select></label>
+    <label class="f"><span>Platform</span><select id="platform">
+      <option value="">All platforms</option><option value="gcp">GCP</option><option value="azure">Azure</option></select></label>
     <div class="f"><span>Projects</span><details class="dd" id="ddP"><summary></summary><div class="menu"></div></details></div>
     <div class="f"><span>Services</span><details class="dd" id="ddS"><summary></summary><div class="menu"></div></details></div>
     <div class="f"><span>Savings</span><label class="check"><input type="checkbox" id="credits"> Include credits</label></div>
@@ -203,6 +220,7 @@ tr.tot td{font-weight:700;border-bottom:0}
   </div>
 
   <div class="head" id="head"></div>
+  <div class="plats" id="plats" hidden></div>
 
   <div class="viz" style="margin-top:22px"><div class="legend" id="legend"></div><div id="chart"></div></div>
 
@@ -217,15 +235,18 @@ tr.tot td{font-weight:700;border-bottom:0}
 (function () {
   // ponytail: whole history in one payload (~12k rows); fine for years at this size, page by year if it grows past ~5 MB.
   var PROJECTS = [
-    { id: 'crm-qc',   name: 'CRM-QC',   kind: 'client', gcp: 'crm-qc, crm-qc-staging-489707, staging slice of snapapro-vp' },
-    { id: 'aerodocs', name: 'AeroDocs', kind: 'client', gcp: 'jetaviation-aerodocs' },
-    { id: 'veracis',  name: 'Veracis',  kind: 'client', gcp: 'veracis-500908 + Azure (Certavixx)' },
-    { id: 'mpliphi',  name: 'Mpliphi',  kind: 'team',   gcp: 'mpliphi' },
-    { id: 'snapapro', name: 'SnapaPro', kind: 'team',   gcp: 'snapapro-vp, less the CRM-QC slice' },
-    { id: 'hivelink', name: 'HiveLink', kind: 'team',   gcp: 'veehive-link' },
-    { id: 'hivemind', name: 'HiveMind', kind: 'team',   gcp: 'mind-platform-494514' },
-    { id: 'agen',     name: 'HiveStudio', kind: 'team',   gcp: 'agen-platform-prod' }
+    { id: 'crm-qc',   name: 'CRM-QC',   kind: 'client', acct: { gcp: 'crm-qc, crm-qc-staging-489707, staging slice of snapapro-vp' } },
+    { id: 'aerodocs', name: 'AeroDocs', kind: 'client', acct: { gcp: 'jetaviation-aerodocs' } },
+    { id: 'veracis',  name: 'Veracis',  kind: 'client', acct: { gcp: 'veracis-500908', azure: 'Certavixx subscription, UAE North' } },
+    { id: 'mpliphi',  name: 'Mpliphi',  kind: 'team',   acct: { gcp: 'mpliphi' } },
+    { id: 'snapapro', name: 'SnapaPro', kind: 'team',   acct: { gcp: 'snapapro-vp, less the CRM-QC slice' } },
+    { id: 'hivelink', name: 'HiveLink', kind: 'team',   acct: { gcp: 'veehive-link' } },
+    { id: 'hivemind', name: 'HiveMind', kind: 'team',   acct: { gcp: 'mind-platform-494514' } },
+    { id: 'agen',     name: 'HiveStudio', kind: 'team',   acct: { gcp: 'agen-platform-prod' } }
   ];
+  // cloud platforms. A row's platform comes from its service name: the snapshot prefixes non-GCP services ("Azure · Key Vault").
+  var PLAT = { gcp: { name: 'GCP', color: 'var(--pl-gcp)' }, azure: { name: 'Azure', color: 'var(--pl-azure)', prefix: 'Azure · ' } };
+  var PLATS = ['gcp', 'azure'];
   var KIND = { client: 'Clients', team: 'Team' };
   var PBY = {}; PROJECTS.forEach(function (p) { PBY[p.id] = p; p.color = 'var(--p-' + p.id + ')'; });
   // bottom-to-top in a stacked bar: keeps look-alike colours (Mpliphi green / SnapaPro red) apart
@@ -281,8 +302,19 @@ tr.tot td{font-weight:700;border-bottom:0}
     // services keep one colour for good: the 7 biggest of all time get slots 1-7, the rest share Other
     var order = Object.keys(svcTot).sort(function (a, b) { return svcTot[b] - svcTot[a]; }).map(Number);
     var scolor = {}; order.forEach(function (si, i) { scolor[si] = i < 7 ? 'var(--s' + (i + 1) + ')' : 'var(--other)'; });
+    var splat = [], sname = [];
+    d.services.forEach(function (s, si) {
+      splat[si] = 'gcp'; sname[si] = s;
+      PLATS.forEach(function (pl) { var px = PLAT[pl].prefix; if (px && s.indexOf(px) === 0) { splat[si] = pl; sname[si] = s.slice(px.length); } });
+    });
     return { months: Object.keys(months).sort(), maxDay: maxDay, settleFrom: addDays(maxDay, -(SETTLING_DAYS - 1)),
-             svcOrder: order, svcColor: scolor };
+             svcOrder: order, svcColor: scolor, svcPlat: splat, svcName: sname };
+  }
+  function platOf(r) { return IDX.svcPlat[r[2]]; }
+  // a service's name, tagged with its platform when it isn't GCP. html: a tag chip; otherwise "(Azure)" in plain text
+  function svcLabel(si, html) {
+    var pl = IDX.svcPlat[si], n = html ? esc(IDX.svcName[si]) : IDX.svcName[si];   // plain text is escaped by its caller
+    return pl === 'gcp' ? n : n + (html ? '<span class="tag">' + PLAT[pl].name + '</span>' : ' (' + PLAT[pl].name + ')');
   }
 
   function addDays(day, n) { var t = new Date(day + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
@@ -299,10 +331,10 @@ tr.tot td{font-weight:700;border-bottom:0}
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   // ---------- state: one report ----------
-  var S = { from: null, to: null, group: 'project', credits: false, projects: {}, services: null };   // services null = all
+  var S = { from: null, to: null, group: 'project', credits: false, projects: {}, services: null, platform: '' };   // services null = all; platform '' = all
 
   function val(r) { return S.credits ? r[3] + r[4] : r[3]; }
-  function passes(r) { return S.projects[r[1]] && (!S.services || S.services[r[2]]); }
+  function passes(r) { return S.projects[r[1]] && (!S.services || S.services[r[2]]) && (!S.platform || platOf(r) === S.platform); }
   function periodDays() { return [S.from, S.to < IDX.maxDay ? S.to : IDX.maxDay]; }   // S.from / S.to are days
   function dataStart() { return IDX.months[0] + '-01'; }
   function monthEnd(m) { return m + '-' + daysIn(m); }
@@ -312,13 +344,14 @@ tr.tot td{font-weight:700;border-bottom:0}
     if (b.slice(0, 7) === m && a.slice(8) === '01' && (b === monthEnd(m) || b === IDX.maxDay)) return mLabel(m, true);   // a whole month (or this month so far)
     return dLabel(a) + (a.slice(0, 4) !== b.slice(0, 4) ? ' ' + a.slice(0, 4) : '') + ' to ' + dLabel(b) + ' ' + b.slice(0, 4);
   }
-  function groupOf(r) { return S.group === 'project' ? r[1] : S.group === 'service' ? (IDX.svcColor[r[2]] === 'var(--other)' ? 'other' : 's' + r[2]) : PBY[r[1]].kind; }
+  function groupOf(r) { return S.group === 'project' ? r[1] : S.group === 'platform' ? platOf(r) : S.group === 'service' ? (IDX.svcColor[r[2]] === 'var(--other)' ? 'other' : 's' + r[2]) : PBY[r[1]].kind; }
   // the table splits Other back into real services; only the chart folds them
   function tableGroupOf(r) { return S.group === 'service' ? 's' + r[2] : groupOf(r); }
-  function gName(k) { return S.group === 'project' ? PBY[k].name : S.group === 'kind' ? KIND[k] : k === 'other' ? 'Other services' : DATA.services[+k.slice(1)]; }
-  function gColor(k) { return S.group === 'project' ? PBY[k].color : S.group === 'kind' ? KCOLOR[k] : k === 'other' ? 'var(--other)' : IDX.svcColor[+k.slice(1)]; }
+  function gName(k) { return S.group === 'project' ? PBY[k].name : S.group === 'platform' ? PLAT[k].name : S.group === 'kind' ? KIND[k] : k === 'other' ? 'Other services' : svcLabel(+k.slice(1)); }
+  function gColor(k) { return S.group === 'project' ? PBY[k].color : S.group === 'platform' ? PLAT[k].color : S.group === 'kind' ? KCOLOR[k] : k === 'other' ? 'var(--other)' : IDX.svcColor[+k.slice(1)]; }
   function gOrder() {   // bottom-to-top stacking order, fixed per entity
     if (S.group === 'project') return STACK;
+    if (S.group === 'platform') return PLATS;
     if (S.group === 'kind') return ['team', 'client'];
     return IDX.svcOrder.slice(0, 7).map(function (si) { return 's' + si; }).concat(['other']);
   }
@@ -340,19 +373,21 @@ tr.tot td{font-weight:700;border-bottom:0}
       pLast = pLastM + '-' + ('0' + Math.min(+last.slice(8, 10), daysIn(pLastM))).slice(-2);
     } else { pLast = addDays(first, -1); pFrom = addDays(first, -nDays); }
 
-    var g = 0, c = 0, pg = 0, pc = 0, cells = {}, rows = {}, prevRows = {}, keys = {};
+    var g = 0, c = 0, pg = 0, pc = 0, cells = {}, rows = {}, prevRows = {}, keys = {}, platTot = {};
     DATA.rows.forEach(function (r) {
       if (!passes(r)) return;
-      var d = r[0];
+      var d = r[0], pl = platOf(r);
       if (d >= first && d <= last) {
-        g += r[3]; c += r[4];
+        g += r[3]; c += r[4]; platTot[pl] = (platTot[pl] || 0) + val(r);
         var k = groupOf(r), bucket = daily ? d : d.slice(0, 7), ck = bucket + '|' + k;
         cells[ck] = (cells[ck] || 0) + val(r); keys[k] = 1;
-        var tk = tableGroupOf(r), row = rows[tk] || (rows[tk] = { g: 0, c: 0 });
+        var tk = tableGroupOf(r), row = rows[tk] || (rows[tk] = { g: 0, c: 0, pl: {} });
         row.g += r[3]; row.c += r[4];
+        var rp = row.pl[pl] || (row.pl[pl] = { g: 0, c: 0 }); rp.g += r[3]; rp.c += r[4];   // per platform, for split rows
       } else if (d >= pFrom && d <= pLast) {
         pg += r[3]; pc += r[4];
         var pk = tableGroupOf(r); prevRows[pk] = (prevRows[pk] || 0) + val(r);
+        prevRows[pk + '|' + pl] = (prevRows[pk + '|' + pl] || 0) + val(r);
       }
     });
     var hasPrev = pFrom >= dataStart();
@@ -367,6 +402,17 @@ tr.tot td{font-weight:700;border-bottom:0}
       '<div><div class="k">Usage cost</div><div class="v sm num">' + money(g) + '</div><div class="s">Before credits</div></div>' +
       '<div><div class="k">Credits</div><div class="v sm num">' + money(c) + '</div><div class="s">' + (S.credits ? 'Included above' : 'Not included above') + '</div></div>' +
       '<div><div class="k">Average per day</div><div class="v sm num">' + money(avgSettled(first, last)) + '</div><div class="s">Settled days only</div></div>';
+
+    // platform strip: only when more than one platform has cost in view
+    var inView = PLATS.filter(function (pl) { return Math.abs(platTot[pl] || 0) >= 0.005; });
+    $('plats').hidden = inView.length < 2;
+    if (inView.length > 1) {
+      var pt = inView.reduce(function (a, pl) { return a + Math.max(0, platTot[pl]); }, 0) || 1;
+      $('plats').innerHTML = '<span class="k">By platform</span><div class="bar" role="img" aria-label="' +
+          esc(inView.map(function (pl) { return PLAT[pl].name + ' ' + money(platTot[pl]); }).join(', ')) + '">' +
+          inView.map(function (pl) { return '<i style="width:' + (Math.max(0, platTot[pl]) / pt * 100).toFixed(2) + '%;background:' + PLAT[pl].color + '"></i>'; }).join('') + '</div>' +
+        inView.map(function (pl) { return '<span><i style="background:' + PLAT[pl].color + '"></i>' + PLAT[pl].name + ' <b class="num">' + money(platTot[pl]) + '</b> &middot; ' + Math.round(Math.max(0, platTot[pl]) / pt * 100) + '%</span>'; }).join('');
+    }
 
     // chart: stacked by the group, by day up to 62 days, by month beyond
     var order = gOrder().filter(function (k) { return keys[k]; });
@@ -392,25 +438,37 @@ tr.tot td{font-weight:700;border-bottom:0}
 
     // table: one row per group, sorted by subtotal, like GCP
     var tkeys = Object.keys(rows).sort(function (a, b) { return (rows[b].g + rows[b].c) - (rows[a].g + rows[a].c); });
-    var nameCol = S.group === 'project' ? 'Project' : S.group === 'service' ? 'Service' : 'Group';
+    var nameCol = S.group === 'project' ? 'Project' : S.group === 'service' ? 'Service' : S.group === 'platform' ? 'Platform' : 'Group';
     var tg = 0, tc = 0;
+    var chCell = function (v, pv) {
+      var ch = hasPrev && pv ? (v - pv) / pv * 100 : null;
+      return '<td class="num">' + (ch == null ? '-' : '<span class="' + (ch > 0 ? 'up' : 'down') + '">' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%</span>') + '</td>';
+    };
     var h = '<thead><tr><th>' + nameCol + '</th>' + (S.group === 'project' ? '<th style="text-align:left">Cloud account</th>' : '') +
       '<th>Usage cost</th><th>Credits</th><th>Subtotal</th><th>' + (hasPrev ? 'Change vs ' + dLabel(pFrom) + (pFrom === pLast ? '' : ' to ' + dLabel(pLast)) : 'Change') + '</th></tr></thead><tbody>';
     tkeys.forEach(function (k) {
-      var r = rows[k], sub = r.g + r.c, v = S.credits ? sub : r.g, pv = prevRows[k] || 0;
+      var r = rows[k], sub = r.g + r.c, v = S.credits ? sub : r.g;
       tg += r.g; tc += r.c;
-      var ch = hasPrev && pv ? (v - pv) / pv * 100 : null;
       var color = S.group === 'service' ? (IDX.svcColor[+k.slice(1)]) : gColor(k);
-      h += '<tr class="go" data-k="' + k + '" tabindex="0"><td><span class="dot" style="background:' + color + '"></span>' + esc(S.group === 'service' ? DATA.services[+k.slice(1)] : gName(k)) + '</td>' +
-        (S.group === 'project' ? '<td class="id">' + PBY[k].gcp + '</td>' : '') +
-        '<td class="num">' + money(r.g) + '</td><td class="num">' + money(r.c) + '</td><td class="num"><strong>' + money(sub) + '</strong></td>' +
-        '<td class="num">' + (ch == null ? '-' : '<span class="' + (ch > 0 ? 'up' : 'down') + '">' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%</span>') + '</td></tr>';
+      // a project with cost on more than one platform opens into one line per platform
+      var split = S.group === 'project' ? PLATS.filter(function (pl) { return r.pl[pl] && Math.abs(r.pl[pl].g + r.pl[pl].c) >= 0.005; }) : [];
+      var acct = S.group === 'project' ? (split.length > 1 ? split.map(function (pl) { return PLAT[pl].name; }).join(' and ')
+                                                           : esc(PBY[k].acct[split[0] || 'gcp'] || '')) : '';
+      h += '<tr class="go" data-k="' + k + '" tabindex="0"><td><span class="dot" style="background:' + color + '"></span>' + (S.group === 'service' ? svcLabel(+k.slice(1), true) : esc(gName(k))) + '</td>' +
+        (S.group === 'project' ? '<td class="id">' + acct + '</td>' : '') +
+        '<td class="num">' + money(r.g) + '</td><td class="num">' + money(r.c) + '</td><td class="num"><strong>' + money(sub) + '</strong></td>' + chCell(v, prevRows[k] || 0) + '</tr>';
+      if (split.length > 1) split.forEach(function (pl) {
+        var x = r.pl[pl], xs = x.g + x.c, xv = S.credits ? xs : x.g;
+        h += '<tr class="go pl" data-k="' + k + '" data-pl="' + pl + '" tabindex="0"><td><span class="dot" style="background:' + PLAT[pl].color + '"></span>' + PLAT[pl].name +
+          ' &middot; ' + Math.round(v ? xv / v * 100 : 0) + '%</td><td class="id">' + esc(PBY[k].acct[pl] || '') + '</td>' +
+          '<td class="num">' + money(x.g) + '</td><td class="num">' + money(x.c) + '</td><td class="num">' + money(xs) + '</td>' + chCell(xv, prevRows[k + '|' + pl] || 0) + '</tr>';
+      });
     });
     h += '<tr class="tot"><td>Total</td>' + (S.group === 'project' ? '<td></td>' : '') + '<td class="num">' + money(tg) + '</td><td class="num">' + money(tc) + '</td><td class="num">' + money(tg + tc) + '</td><td></td></tr></tbody>';
     $('table').innerHTML = h;
-    $('tableNote').textContent = (S.group === 'project' ? 'Click a project to see its services.' : S.group === 'service' ? 'Click a service to see which projects use it.' : 'Click a group to see its projects.');
+    $('tableNote').textContent = (S.group === 'project' ? 'Click a project to see its services.' : S.group === 'service' ? 'Click a service to see which projects use it.' : S.group === 'platform' ? 'Click a platform to see its projects.' : 'Click a group to see its projects.');
     [].forEach.call($('table').querySelectorAll('tr.go'), function (tr) {
-      var drill = function () { drillInto(tr.dataset.k); };
+      var drill = function () { if (tr.dataset.pl) { S.platform = tr.dataset.pl; $('platform').value = S.platform; } drillInto(tr.dataset.k); };
       tr.addEventListener('click', drill);
       tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') drill(); });
     });
@@ -429,6 +487,7 @@ tr.tot td{font-weight:700;border-bottom:0}
   function drillInto(k) {
     if (S.group === 'project') { setOnly(k); S.group = 'service'; }
     else if (S.group === 'kind') { PROJECTS.forEach(function (p) { S.projects[p.id] = p.kind === k; }); S.group = 'project'; }
+    else if (S.group === 'platform') { S.platform = k; $('platform').value = k; S.group = 'project'; }
     else { S.services = {}; S.services[+k.slice(1)] = true; S.group = 'project'; }
     $('groupby').value = S.group; render();
   }
@@ -439,7 +498,7 @@ tr.tot td{font-weight:700;border-bottom:0}
     var on = PROJECTS.filter(function (p) { return S.projects[p.id]; });
     $('ddP').querySelector('summary').textContent = on.length === PROJECTS.length ? 'All projects' : on.length === 1 ? on[0].name : on.length + ' projects';
     var sn = S.services ? Object.keys(S.services).length : 0;
-    $('ddS').querySelector('summary').textContent = !S.services ? 'All services' : sn === 1 ? DATA.services[+Object.keys(S.services)[0]] : sn + ' services';
+    $('ddS').querySelector('summary').textContent = !S.services ? 'All services' : sn === 1 ? svcLabel(+Object.keys(S.services)[0]) : sn + ' services';
     [].forEach.call($('ddP').querySelectorAll('input'), function (i) { i.checked = !!S.projects[i.value]; });
     [].forEach.call($('ddS').querySelectorAll('input'), function (i) { i.checked = !S.services || !!S.services[i.value]; });
   }
@@ -464,7 +523,7 @@ tr.tot td{font-weight:700;border-bottom:0}
 
     var sh = '<div class="quick"><button type="button" data-q="all">All services</button></div>';
     IDX.svcOrder.forEach(function (si) {
-      sh += '<label><input type="checkbox" value="' + si + '"><i style="background:' + IDX.svcColor[si] + '"></i>' + esc(DATA.services[si]) + '</label>';
+      sh += '<label><input type="checkbox" value="' + si + '"><i style="background:' + IDX.svcColor[si] + '"></i>' + svcLabel(si, true) + '</label>';
     });
     $('ddS').querySelector('.menu').innerHTML = sh;
     $('ddS').addEventListener('change', function (e) {
@@ -565,6 +624,7 @@ tr.tot td{font-weight:700;border-bottom:0}
     $('quick').addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; var r = quickRanges()[x.dataset.q]; if (r) setRange(r[0], r[1]); });
     $('groupby').addEventListener('change', function () { S.group = this.value; render(); });
     $('credits').addEventListener('change', function () { S.credits = this.checked; render(); });
+    $('platform').addEventListener('change', function () { S.platform = this.value; render(); });
     buildPickers();
     stamp();
   }

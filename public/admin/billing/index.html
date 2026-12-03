@@ -329,7 +329,7 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
   function sinceKey(k) { return S.group === 'project' ? (S.platform ? k + '|' + S.platform : k) : S.group === 'platform' ? k : null; }
   function since(key) {
     var d = key && IDX.first[key];
-    return d ? dLabel(d) + (d.slice(0, 4) !== IDX.maxDay.slice(0, 4) ? ' ' + d.slice(0, 4) : '') : '-';
+    return d ? dLabel(d) + ' ' + d.slice(0, 4) : '-';   // always with the year
   }
   // projects (and a project's extra platforms) whose first cost falls in this bar
   function startsIn(bk, daily) {
@@ -467,7 +467,7 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
       var shown = segs.filter(function (s) { return Math.abs(s.v) >= 0.005; }).sort(function (a, b) { return b.v - a.v; });
       return { label: daily ? (oneMonth ? String(+bk.slice(8)) : dLabel(bk)) : mLabel(bk), segs: segs, settling: settling,
         tip: '<b>' + (daily ? dLabel(bk) + ' ' + bk.slice(0, 4) : mLabel(bk, true)) + (settling ? ', still settling' : '') + part + '</b>' +
-             startsIn(bk, daily).map(function (n) { return '<div class="r new"><span>New: ' + esc(n[0]) + '</span><span>' + (daily ? '' : 'from ' + dLabel(n[1])) + '</span></div>'; }).join('') +
+             startsIn(bk, daily).map(function (n) { return '<div class="r new"><span>New: ' + esc(n[0]) + '</span><span>' + (daily ? '' : 'from ' + dLabel(n[1]) + ' ' + n[1].slice(0, 4)) + '</span></div>'; }).join('') +
              shown.map(function (s) { return tipRow(s.color, esc(s.name), s.v); }).join('') + '<div class="r t"><span>Total</span><span class="num">' + money(tot) + '</span></div>' };
     });
     $('legend').innerHTML = order.slice().reverse().map(function (k) {

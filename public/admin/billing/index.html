@@ -180,6 +180,9 @@ html.light{--pl-gcp:#55657D;--pl-azure:#eb6834}
 tbody tr.pl td{background:var(--vh-color-surface);font-size:12.5px;color:var(--vh-color-text-muted);padding-top:6px;padding-bottom:6px}
 tbody tr.pl td:first-child{padding-left:34px}
 tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
+.legend em.since{font-style:normal;opacity:.75;margin-left:4px}
+.legend em.since::before{content:'\00b7\00a0'}
+.tip .r.new{color:var(--vh-color-text-muted);font-size:12px;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -307,10 +310,41 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
       splat[si] = 'gcp'; sname[si] = s;
       PLATS.forEach(function (pl) { var px = PLAT[pl].prefix; if (px && s.indexOf(px) === 0) { splat[si] = pl; sname[si] = s.slice(px.length); } });
     });
+    var first = {};
+    d.rows.forEach(function (r) {
+      if (Math.abs(r[3]) < 0.005) return;
+      [r[1], r[1] + '|' + splat[r[2]], splat[r[2]]].forEach(function (k) { if (!first[k] || r[0] < first[k]) first[k] = r[0]; });
+    });
     return { months: Object.keys(months).sort(), maxDay: maxDay, settleFrom: addDays(maxDay, -(SETTLING_DAYS - 1)),
-             svcOrder: order, svcColor: scolor, svcPlat: splat, svcName: sname };
+             svcOrder: order, svcColor: scolor, svcPlat: splat, svcName: sname, first: first };
   }
   function platOf(r) { return IDX.svcPlat[r[2]]; }
+  // the first day the current selection (projects, services, platform) has any cost: where "All" starts
+  function selStart() {
+    var s = '';
+    DATA.rows.forEach(function (r) { if (Math.abs(r[3]) >= 0.005 && (!s || r[0] < s) && passes(r)) s = r[0]; });
+    return s || dataStart();
+  }
+  // a project's (or platform's) first day with cost, ever; with a platform filter, the project's first day on that platform
+  function sinceKey(k) { return S.group === 'project' ? (S.platform ? k + '|' + S.platform : k) : S.group === 'platform' ? k : null; }
+  function since(key) {
+    var d = key && IDX.first[key];
+    return d ? dLabel(d) + (d.slice(0, 4) !== IDX.maxDay.slice(0, 4) ? ' ' + d.slice(0, 4) : '') : '-';
+  }
+  // projects (and a project's extra platforms) whose first cost falls in this bar
+  function startsIn(bk, daily) {
+    var out = [], hit = function (d) { return d && (daily ? d === bk : d.slice(0, 7) === bk); };
+    PROJECTS.forEach(function (p) {
+      if (!S.projects[p.id]) return;
+      if (S.platform) { var d0 = IDX.first[p.id + '|' + S.platform]; if (hit(d0)) out.push([p.name + ' on ' + PLAT[S.platform].name, d0]); return; }
+      if (hit(IDX.first[p.id])) out.push([p.name, IDX.first[p.id]]);
+      PLATS.forEach(function (pl) {
+        var dp = IDX.first[p.id + '|' + pl];
+        if (dp && dp !== IDX.first[p.id] && hit(dp)) out.push([p.name + ' on ' + PLAT[pl].name, dp]);
+      });
+    });
+    return out;
+  }
   // a service's name, tagged with its platform when it isn't GCP. html: a tag chip; otherwise "(Azure)" in plain text
   function svcLabel(si, html) {
     var pl = IDX.svcPlat[si], n = html ? esc(IDX.svcName[si]) : IDX.svcName[si];   // plain text is escaped by its caller
@@ -331,7 +365,7 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   // ---------- state: one report ----------
-  var S = { from: null, to: null, group: 'project', credits: false, projects: {}, services: null, platform: '' };   // services null = all; platform '' = all
+  var S = { from: null, to: null, group: 'project', credits: false, projects: {}, services: null, platform: '', all: false };   // all: "All" follows the filters   // services null = all; platform '' = all
 
   function val(r) { return S.credits ? r[3] + r[4] : r[3]; }
   function passes(r) { return S.projects[r[1]] && (!S.services || S.services[r[2]]) && (!S.platform || platOf(r) === S.platform); }
@@ -359,6 +393,9 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
   // ---------- render ----------
   function render() {
     hideTip();
+    var ss = selStart();
+    $('from').min = ss; $('to').min = ss;
+    if (S.all) { S.from = ss; S.to = IDX.maxDay; $('from').value = S.from; $('to').value = S.to; }
     var q = quickRanges();
     [].forEach.call($('quick').children, function (x) { var r = q[x.dataset.q]; x.setAttribute('aria-pressed', String(!!r && r[0] === S.from && r[1] === S.to)); });
     var pd = periodDays(), first = pd[0], last = pd[1], nDays = dayDiff(first, last) + 1, daily = nDays <= DAILY_MAX;
@@ -430,9 +467,13 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
       var shown = segs.filter(function (s) { return Math.abs(s.v) >= 0.005; }).sort(function (a, b) { return b.v - a.v; });
       return { label: daily ? (oneMonth ? String(+bk.slice(8)) : dLabel(bk)) : mLabel(bk), segs: segs, settling: settling,
         tip: '<b>' + (daily ? dLabel(bk) + ' ' + bk.slice(0, 4) : mLabel(bk, true)) + (settling ? ', still settling' : '') + part + '</b>' +
+             startsIn(bk, daily).map(function (n) { return '<div class="r new"><span>New: ' + esc(n[0]) + '</span><span>' + (daily ? '' : 'from ' + dLabel(n[1])) + '</span></div>'; }).join('') +
              shown.map(function (s) { return tipRow(s.color, esc(s.name), s.v); }).join('') + '<div class="r t"><span>Total</span><span class="num">' + money(tot) + '</span></div>' };
     });
-    $('legend').innerHTML = order.slice().reverse().map(function (k) { return '<span><i style="background:' + gColor(k) + '"></i>' + esc(gName(k)) + '</span>'; }).join('') +
+    $('legend').innerHTML = order.slice().reverse().map(function (k) {
+        var sk = sinceKey(k);
+        return '<span><i style="background:' + gColor(k) + '"></i>' + esc(gName(k)) + (sk ? '<em class="since">since ' + since(sk) + '</em>' : '') + '</span>';
+      }).join('') +
       (cols.some(function (x) { return x.settling; }) ? '<span><i style="background:repeating-linear-gradient(45deg,var(--axis) 0 2px,transparent 2px 4px)"></i>Still settling</span>' : '');
     bars($('chart'), cols, { label: 'Cost by ' + $('groupby').selectedOptions[0].text.toLowerCase() + ', ' + periodLabel(), h: 280, maxLabels: daily ? (oneMonth ? 31 : 12) : 14 });
 
@@ -444,7 +485,9 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
       var ch = hasPrev && pv ? (v - pv) / pv * 100 : null;
       return '<td class="num">' + (ch == null ? '-' : '<span class="' + (ch > 0 ? 'up' : 'down') + '">' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%</span>') + '</td>';
     };
+    var showSince = S.group === 'project' || S.group === 'platform';
     var h = '<thead><tr><th>' + nameCol + '</th>' + (S.group === 'project' ? '<th style="text-align:left">Cloud account</th>' : '') +
+      (showSince ? '<th style="text-align:left">Since</th>' : '') +
       '<th>Usage cost</th><th>Credits</th><th>Subtotal</th><th>' + (hasPrev ? 'Change vs ' + dLabel(pFrom) + (pFrom === pLast ? '' : ' to ' + dLabel(pLast)) : 'Change') + '</th></tr></thead><tbody>';
     tkeys.forEach(function (k) {
       var r = rows[k], sub = r.g + r.c, v = S.credits ? sub : r.g;
@@ -455,16 +498,16 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
       var acct = S.group === 'project' ? (split.length > 1 ? split.map(function (pl) { return PLAT[pl].name; }).join(' and ')
                                                            : esc(PBY[k].acct[split[0] || 'gcp'] || '')) : '';
       h += '<tr class="go" data-k="' + k + '" tabindex="0"><td><span class="dot" style="background:' + color + '"></span>' + (S.group === 'service' ? svcLabel(+k.slice(1), true) : esc(gName(k))) + '</td>' +
-        (S.group === 'project' ? '<td class="id">' + acct + '</td>' : '') +
+        (S.group === 'project' ? '<td class="id">' + acct + '</td>' : '') + (showSince ? '<td class="id">' + since(sinceKey(k)) + '</td>' : '') +
         '<td class="num">' + money(r.g) + '</td><td class="num">' + money(r.c) + '</td><td class="num"><strong>' + money(sub) + '</strong></td>' + chCell(v, prevRows[k] || 0) + '</tr>';
       if (split.length > 1) split.forEach(function (pl) {
         var x = r.pl[pl], xs = x.g + x.c, xv = S.credits ? xs : x.g;
         h += '<tr class="go pl" data-k="' + k + '" data-pl="' + pl + '" tabindex="0"><td><span class="dot" style="background:' + PLAT[pl].color + '"></span>' + PLAT[pl].name +
-          ' &middot; ' + Math.round(v ? xv / v * 100 : 0) + '%</td><td class="id">' + esc(PBY[k].acct[pl] || '') + '</td>' +
+          ' &middot; ' + Math.round(v ? xv / v * 100 : 0) + '%</td><td class="id">' + esc(PBY[k].acct[pl] || '') + '</td><td class="id">' + since(k + '|' + pl) + '</td>' +
           '<td class="num">' + money(x.g) + '</td><td class="num">' + money(x.c) + '</td><td class="num">' + money(xs) + '</td>' + chCell(xv, prevRows[k + '|' + pl] || 0) + '</tr>';
       });
     });
-    h += '<tr class="tot"><td>Total</td>' + (S.group === 'project' ? '<td></td>' : '') + '<td class="num">' + money(tg) + '</td><td class="num">' + money(tc) + '</td><td class="num">' + money(tg + tc) + '</td><td></td></tr></tbody>';
+    h += '<tr class="tot"><td>Total</td>' + (S.group === 'project' ? '<td></td>' : '') + (showSince ? '<td></td>' : '') + '<td class="num">' + money(tg) + '</td><td class="num">' + money(tc) + '</td><td class="num">' + money(tg + tc) + '</td><td></td></tr></tbody>';
     $('table').innerHTML = h;
     $('tableNote').textContent = (S.group === 'project' ? 'Click a project to see its services.' : S.group === 'service' ? 'Click a service to see which projects use it.' : S.group === 'platform' ? 'Click a platform to see its projects.' : 'Click a group to see its projects.');
     [].forEach.call($('table').querySelectorAll('tr.go'), function (tr) {
@@ -605,10 +648,10 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
     var end = IDX.maxDay, cur = end.slice(0, 7), prev = addMonths(cur, -1), start = dataStart();
     var m3 = addMonths(cur, -2) + '-01';
     return { this: [cur + '-01', end], last: prev + '-01' >= start ? [prev + '-01', monthEnd(prev)] : null,
-             '3m': [m3 > start ? m3 : start, end], all: [start, end] };
+             '3m': [m3 > start ? m3 : start, end], all: [selStart(), end] };
   }
   function setRange(from, to) {
-    var lo = dataStart(), hi = IDX.maxDay, clamp = function (d) { return d < lo ? lo : d > hi ? hi : d; };
+    var lo = selStart(), hi = IDX.maxDay, clamp = function (d) { return d < lo ? lo : d > hi ? hi : d; };
     from = clamp(from || lo); to = clamp(to || hi);
     if (from > to) { var t = from; from = to; to = t; }
     S.from = from; S.to = to; $('from').value = from; $('to').value = to; render();
@@ -619,9 +662,9 @@ tbody tr.pl:hover td{background:var(--vh-color-surface-raised)}
     ['from', 'to'].forEach(function (id) { $(id).min = dataStart(); $(id).max = IDX.maxDay; });
     var r0 = quickRanges().this; S.from = r0[0]; S.to = r0[1]; $('from').value = S.from; $('to').value = S.to;   // GCP opens on this month
     // a typed-in day applies when complete; a From after To, or To before From, moves the other end with it
-    $('from').addEventListener('change', function () { if (this.value) setRange(this.value, this.value > S.to ? this.value : S.to); });
-    $('to').addEventListener('change', function () { if (this.value) setRange(this.value < S.from ? this.value : S.from, this.value); });
-    $('quick').addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; var r = quickRanges()[x.dataset.q]; if (r) setRange(r[0], r[1]); });
+    $('from').addEventListener('change', function () { S.all = false; if (this.value) setRange(this.value, this.value > S.to ? this.value : S.to); });
+    $('to').addEventListener('change', function () { S.all = false; if (this.value) setRange(this.value < S.from ? this.value : S.from, this.value); });
+    $('quick').addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; var r = quickRanges()[x.dataset.q]; if (r) { S.all = x.dataset.q === 'all'; setRange(r[0], r[1]); } });
     $('groupby').addEventListener('change', function () { S.group = this.value; render(); });
     $('credits').addEventListener('change', function () { S.credits = this.checked; render(); });
     $('platform').addEventListener('change', function () { S.platform = this.value; render(); });

@@ -818,6 +818,7 @@
             display: inline-flex;
         }
         .hero-trust-flag--star { color: #ff7a18; font-size: 14px; }
+        .hero-trust-flag--ms { width: 13px; height: 13px; border-radius: 2px; overflow: hidden; }
         .hero-trust-label {
             font-weight: 500;
             color: rgba(255,255,255,0.55);
@@ -868,6 +869,31 @@
         @media (max-width: 600px) {
             .f6s-badge-card { flex-direction: column; text-align: center; padding: 18px 20px; }
             .f6s-badge-img { max-width: 300px; }
+        }
+
+        /* Microsoft Solutions Partner badge — same banner-card layout as the F6S badge above, Microsoft-blue themed */
+        .ms-badge-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px 28px;
+            padding: 20px 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(0,120,212,0.20);
+            background: linear-gradient(135deg, rgba(0,120,212,0.06), rgba(0,164,239,0.02));
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+        html.light .ms-badge-card { border-color: rgba(0,120,212,0.25); background: linear-gradient(135deg, rgba(0,120,212,0.05), rgba(0,164,239,0.02)); }
+        .ms-badge-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0,120,212,0.45);
+            box-shadow: 0 12px 30px -12px rgba(0,120,212,0.30);
+            background: linear-gradient(135deg, rgba(0,120,212,0.09), rgba(0,164,239,0.04));
+        }
+        .ms-badge-img { max-width: 260px; }
+        @media (max-width: 600px) {
+            .ms-badge-card { flex-direction: column; text-align: center; padding: 18px 20px; }
+            .ms-badge-img { max-width: 240px; }
         }
 
         /* Homepage press teaser strip — publication names in a subtle band, links to /about.html#news */
@@ -2583,6 +2609,13 @@
                         <span class="hero-trust-label">#1 AI Company on F6S &middot;</span>
                         <span class="hero-trust-value">Jun 2025</span>
                     </a>
+                    <span class="hero-trust-chip" aria-label="Microsoft Solutions Partner">
+                        <span class="hero-trust-flag hero-trust-flag--ms" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#F25022"/><rect x="11" y="1" width="9" height="9" fill="#7FBA00"/><rect x="1" y="11" width="9" height="9" fill="#00A4EF"/><rect x="11" y="11" width="9" height="9" fill="#FFB900"/></svg>
+                        </span>
+                        <span class="hero-trust-label">Microsoft &middot;</span>
+                        <span class="hero-trust-value">Solutions Partner</span>
+                    </span>
                 </div>
 
                 <!-- Primary CTA -->
@@ -3537,6 +3570,23 @@
                     <p class="text-[14px] text-white/70">Ranked <strong class="text-white/90">#1 AI company</strong> on <strong class="text-white/90">F6S</strong> &mdash; the world's largest founder network. <span class="text-[#6B82FF]">View profile <span aria-hidden="true">&rarr;</span></span></p>
                 </div>
             </a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MICROSOFT SOLUTIONS PARTNER BADGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <section class="relative z-10 py-10 lg:py-14">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+            <div class="reveal ms-badge-card">
+                <div class="f6s-badge-wrap">
+                    <img src="/partners/microsoft-solutions-partner.webp" alt="Microsoft Solutions Partner" class="f6s-badge-img ms-badge-img" width="320" height="76" loading="lazy" decoding="async">
+                </div>
+                <div class="f6s-badge-text">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] mb-1" style="color:#0078D4;">Microsoft-Verified</p>
+                    <p class="text-[14px] text-white/70">Veehive's <strong class="text-white/90">Microsoft Partner Center</strong> profile is verified, with access to go-to-market programs across <strong class="text-white/90">Azure, Microsoft 365, Dynamics 365 and Power Platform</strong>.</p>
+                </div>
+            </div>
         </div>
     </section>
 

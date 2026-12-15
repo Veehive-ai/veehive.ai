@@ -634,6 +634,10 @@
         html.light .partner-logo-card { background: #ffffff; border-color: rgba(15,26,32,0.08); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
         html.light .partner-logo-card:hover { background: #ffffff; box-shadow: 0 8px 24px -8px rgba(0,0,0,0.12); border-color: rgba(15,26,32,0.15); }
         html.light .partner-logo-card img { filter: none; }
+        /* Full-color certification badges stay true-color on a fixed white tile in both themes */
+        .partner-logo-card.is-badge, html.light .partner-logo-card.is-badge { background: #ffffff; border-color: rgba(15,26,32,0.08); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+        .partner-logo-card.is-badge:hover, html.light .partner-logo-card.is-badge:hover { background: #ffffff; box-shadow: 0 8px 24px -8px rgba(0,0,0,0.12); border-color: rgba(15,26,32,0.15); }
+        .partner-logo-card.is-badge img { filter: none; }
         @media (max-width: 640px) {
             .partner-logo-card { width: 118px; height: 56px; padding: 10px 12px; }
             .partner-logo-card img { max-height: 30px; }
@@ -1364,6 +1368,7 @@
                     <div class="partner-logo-card"><img src="/partners/aws.png" alt="AWS" loading="lazy" decoding="async"></div>
                     <div class="partner-logo-card"><img src="/partners/google-cloud.webp" alt="Google Cloud for Startups" loading="lazy" decoding="async"></div>
                     <div class="partner-logo-card"><img src="/partners/microsoft-for-startups.webp" alt="Microsoft for Startups" loading="lazy" decoding="async"></div>
+                    <div class="partner-logo-card is-badge"><img src="/partners/microsoft-solutions-partner.webp" alt="Microsoft Solutions Partner" loading="lazy" decoding="async"></div>
                     <div class="partner-logo-card"><img src="/partners/lenovo-ai-innovators.webp" alt="Lenovo AI Innovators" loading="lazy" decoding="async"></div>
                     <div class="partner-logo-card"><img src="/partners/in5.svg" alt="in5 Tech Dubai" loading="lazy" decoding="async"></div>
                 </div>

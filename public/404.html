@@ -302,13 +302,13 @@
 
 <!-- WhatsApp floating button: shared across Veehive sites (same as veehive.ai) -->
 <style>
-  .wa-float{position:fixed; bottom:24px; right:24px; width:56px; height:56px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center;
+  .wa-float{position:fixed; bottom:24px; right:24px; width:48px; height:48px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center;
     box-shadow:0 8px 24px -6px rgba(37,211,102,.5), 0 4px 12px rgba(0,0,0,.3); z-index:140; transition:transform .25s ease, box-shadow .25s ease; color:#fff;}
   .wa-float:hover{transform:scale(1.08); background:#1ebe5d; box-shadow:0 12px 32px -6px rgba(37,211,102,.65), 0 6px 16px rgba(0,0,0,.35);}
-  .wa-float svg{width:28px; height:28px;}
+  .wa-float svg{width:24px; height:24px;}
   .wa-float::before{content:""; position:absolute; inset:0; border-radius:50%; border:2px solid #25D366; opacity:.7; animation:waPulse 2.2s ease-out infinite; pointer-events:none;}
   @keyframes waPulse{0%{transform:scale(1); opacity:.7} 70%{transform:scale(1.45); opacity:0} 100%{transform:scale(1.45); opacity:0}}
-  @media (max-width:640px){ .wa-float{width:52px; height:52px; bottom:16px; right:16px;} .wa-float svg{width:26px; height:26px;} }
+  @media (max-width:640px){ .wa-float{width:44px; height:44px; bottom:16px; right:16px;} .wa-float svg{width:22px; height:22px;} }
   @media (prefers-reduced-motion:reduce){ .wa-float::before{animation:none;} .wa-float{transition:none;} }
   @media print{ .wa-float{display:none;} }
 </style>

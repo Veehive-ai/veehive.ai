@@ -1642,10 +1642,10 @@
         /* WhatsApp floating button — bottom-right on every page */
         .wa-float {
             position: fixed;
-            bottom: 96px;
+            bottom: 88px;
             right: 24px;
-            width: 56px;
-            height: 56px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             background: #25D366;
             display: flex;
@@ -1661,7 +1661,7 @@
             background: #1ebe5d;
             box-shadow: 0 12px 32px -6px rgba(37,211,102,0.65), 0 6px 16px rgba(0,0,0,0.35);
         }
-        .wa-float svg { width: 28px; height: 28px; }
+        .wa-float svg { width: 24px; height: 24px; }
         .wa-float::before {
             content: "";
             position: absolute;
@@ -1678,12 +1678,36 @@
             100% { transform: scale(1.45); opacity: 0;   }
         }
         @media (max-width: 640px) {
-            .wa-float { width: 52px; height: 52px; bottom: 86px; right: 16px; }
-            .wa-float svg { width: 26px; height: 26px; }
+            .wa-float { width: 44px; height: 44px; bottom: 78px; right: 16px; }
+            .wa-float svg { width: 22px; height: 22px; }
         }
         @media (prefers-reduced-motion: reduce) {
             .wa-float::before { animation: none; }
             .wa-float { transition: none; }
+        }
+
+
+        /* The Mpliphi widget button is injected by a third-party script that
+           sets its size inline and draws the mark with object-fit:cover, so it
+           bleeds to the circle's edge. These need !important to land on top of
+           those inline styles. :first-of-type picks the avatar span and leaves
+           the hidden label span, which the widget expands on hover, alone. */
+        #mpliphi-widget-btn {
+            width: 48px !important; height: 48px !important;
+            bottom: 24px !important; right: 24px !important;
+            display: flex !important; align-items: center !important; justify-content: center !important;
+        }
+        #mpliphi-widget-btn > img,
+        #mpliphi-widget-btn > span:first-of-type {
+            width: 26px !important; height: 26px !important;
+            object-fit: contain !important; border-radius: 0 !important;
+            flex: 0 0 auto !important;
+        }
+        @media (max-width: 640px) {
+            #mpliphi-widget-btn { width: 44px !important; height: 44px !important;
+                                  bottom: 20px !important; right: 16px !important; }
+            #mpliphi-widget-btn > img,
+            #mpliphi-widget-btn > span:first-of-type { width: 24px !important; height: 24px !important; }
         }
 
         /* Nav blur */

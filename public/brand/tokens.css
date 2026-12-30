@@ -38,6 +38,7 @@
   --vh-color-hivemind:   #FFB020;
   --vh-color-hivedocs:   #0D9488;
   --vh-color-hivefront:  #EC4899;
+  --vh-color-hivecouncil: #C2410C;
   /* Every mark's light stop is the product colour itself; HiveFront is no
      exception, so the mark starts at #EC4899 and deepens to #BE185D. */
 

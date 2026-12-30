@@ -46,6 +46,7 @@
       else if(href.includes('veehivelink.com')||href.includes('hivelink.html')) evName='click_product_hivelink';
       else if(href.includes('veehivemind.com'))              evName='click_product_mind';
       else if(href.includes('veehivedocs.com'))              evName='click_product_hivedocs';
+      else if(href.includes('veehivecouncil.com'))              evName='click_product_hivecouncil';
       else if(href.includes('veehivelabs.com'))              evName='click_custom_dev';
       else if(pathname.indexOf('/about.html')===0 && a.classList && a.classList.contains('news-card')) evName='click_press_mention';
       else if(href.indexOf('about.html#news')!==-1)          evName='click_press_teaser';
@@ -72,8 +73,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
     <title>Veehive.ai — Power Your Business With Bespoke Agentic Apps</title>
-    <meta name="description" content="Six agentic apps — for support, content, projects, frontline, campaigns and documents — each one shaped around how your business already runs. Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind and HiveDocs, on one harness. Dubai AI Seal Tier E certified.">
-    <meta name="keywords" content="applied AI, AI agents, agentic workforce, AI video, AI project management, AI campaigns, Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, HiveDocs, AI document intelligence, Veehive Tech, Dubai AI, enterprise AI">
+    <meta name="description" content="Seven agentic apps — for support, content, projects, frontline, campaigns, documents and decisions — each one shaped around how your business already runs. Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, HiveDocs and HiveCouncil, on one harness. Dubai AI Seal Tier E certified.">
+    <meta name="keywords" content="applied AI, AI agents, agentic workforce, AI video, AI project management, AI campaigns, Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, HiveDocs, HiveCouncil, AI document intelligence, Veehive Tech, Dubai AI, enterprise AI">
     <meta name="author" content="Veehive.ai">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://veehive.ai/">
@@ -83,7 +84,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://veehive.ai/">
     <meta property="og:title" content="Veehive.ai — Power Your Business With Bespoke Agentic Apps">
-    <meta property="og:description" content="Six agentic apps — for support, content, projects, frontline, campaigns and documents — each one shaped around how your business already runs. Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind and HiveDocs, on one harness. Dubai AI Seal Tier E certified.">
+    <meta property="og:description" content="Seven agentic apps — for support, content, projects, frontline, campaigns, documents and decisions — each one shaped around how your business already runs. Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, HiveDocs and HiveCouncil, on one harness. Dubai AI Seal Tier E certified.">
     <meta property="og:image" content="https://veehive.ai/og-image.png?v=4">
     <meta property="og:site_name" content="Veehive">
     <meta property="og:locale" content="en_US">
@@ -92,7 +93,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://veehive.ai/">
     <meta name="twitter:title" content="Veehive.ai — Power Your Business With Bespoke Agentic Apps">
-    <meta name="twitter:description" content="Six agentic apps. One harness. For support, content, projects, frontline, campaigns and documents — shaped around how your business already runs. Dubai AI Seal Tier E certified.">
+    <meta name="twitter:description" content="Seven agentic apps. One harness. For support, content, projects, frontline, campaigns, documents and decisions — shaped around how your business already runs. Dubai AI Seal Tier E certified.">
     <meta name="twitter:image" content="https://veehive.ai/og-image.png?v=4">
     <meta name="twitter:site" content="@letsveehive">
 
@@ -167,7 +168,8 @@
                 {"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": "SnapaPro", "url": "https://snapapro.com", "description": "AI project management run by Taj, with natural-language tasks"}},
                 {"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": "HiveLink", "url": "https://veehivelink.com", "description": "Real-time frontline engagement platform — one AI agent delivers connected, personalized updates to every deskless worker on the device they already carry"}},
                 {"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": "HiveMind", "url": "https://veehivemind.com", "description": "Always-on campaign hive — 11 specialist AI agents collaborate from a single brief to launch and run marketing campaigns end-to-end"}},
-                {"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": "HiveDocs", "url": "https://veehivedocs.com", "description": "AI document intelligence — turns scanned images, PDFs and printed records into clean, structured, searchable data, on-premise or in the cloud"}}
+                {"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": "HiveDocs", "url": "https://veehivedocs.com", "description": "AI document intelligence — turns scanned images, PDFs and printed records into clean, structured, searchable data, on-premise or in the cloud"}},
+                {"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": "HiveCouncil", "url": "https://veehivecouncil.com", "description": "Build digital twins from conversations and documents, then invite them to debate a decision in a private workspace."}}
             ]
         }
     }
@@ -175,82 +177,169 @@
 
     <!-- Structured Data - Products -->
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": "Veehive Agentic Workforce",
-        "description": "Veehive's agentic workforce — six specialized AI agents: Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, and HiveDocs.",
-        "numberOfItems": 6,
-        "itemListElement": [
-            {
-                "@type": "SoftwareApplication",
-                "position": 1,
-                "name": "Mpliphi",
-                "url": "https://mpliphi.com",
-                "applicationCategory": "BusinessApplication",
-                "description": "AI agents that handle customer conversations on WhatsApp and email, autonomously or as copilots alongside human teams. 50,000+ conversations per month in 50+ languages.",
-                "operatingSystem": "Web",
-                "featureList": ["50,000+ Conversations/month", "WhatsApp & Email Native", "50+ Languages Support", "Autonomous AI Agents", "Co-pilot Mode", "Sentiment Analysis"],
-                "creator": {"@type": "Organization", "name": "Veehive.ai"}
-            },
-            {
-                "@type": "SoftwareApplication",
-                "position": 2,
-                "name": "HiveStudio",
-                "url": "https://veehivestudio.com",
-                "applicationCategory": "MultimediaApplication",
-                "description": "Turn documents and PDFs into branded videos with AI avatars and voiceover. Built for training, marketing, and customer education. 30+ languages.",
-                "operatingSystem": "Web",
-                "featureList": ["Document to Video", "Custom AI Avatars", "Voiceover Generation", "30+ Languages", "Branded Templates", "Omnichannel Distribution"],
-                "creator": {"@type": "Organization", "name": "Veehive.ai"}
-            },
-            {
-                "@type": "SoftwareApplication",
-                "position": 3,
-                "name": "SnapaPro",
-                "url": "https://snapapro.com",
-                "applicationCategory": "BusinessApplication",
-                "description": "AI project management run by Taj, a project-manager agent that plans, tracks and follows up across every project. Natural-language task creation, capacity planning, and dashboards.",
-                "operatingSystem": "Web",
-                "featureList": ["Project-Manager Agent", "Natural-Language Task Creation", "Auto Task Extraction", "Capacity Planning", "Project Dashboards", "Timesheets"],
-                "creator": {"@type": "Organization", "name": "Veehive.ai"}
-            },
-            {
-                "@type": "SoftwareApplication",
-                "position": 4,
-                "name": "HiveLink",
-                "url": "https://veehivelink.com",
-                "applicationCategory": "BusinessApplication",
-                "description": "Real-time frontline engagement platform built for organizations where most of the workforce isn't behind a desk. One AI agent delivers connected, personalized updates to every worker on the device they actually carry — reliably, at scale, no company inbox required. White-label and on-premise ready.",
-                "operatingSystem": "Web",
-                "featureList": ["Frontline & Deskless Workforce Reach", "Personalized Updates per Role & Shift", "Mobile-first Delivery, No Company Inbox", "Channels & Conversations", "Events & Calendars", "Built-in CRM", "AI Content Organisation & Approvals", "Read Receipts & Engagement Tracking", "Web Plugin & Mobile SDK", "White-label & On-premise"],
-                "creator": {"@type": "Organization", "name": "Veehive.ai"}
-            },
-            {
-                "@type": "SoftwareApplication",
-                "position": 5,
-                "name": "HiveMind",
-                "url": "https://veehivemind.com",
-                "applicationCategory": "BusinessApplication",
-                "description": "Always-on AI campaign hive. 11 specialist agents — among them trend intelligence, calendar, copy, creative, brand memory, compliance, publishing, learning and orchestration — collaborate from a single brief to launch and run marketing campaigns end-to-end. Website to first campaign in minutes. Built on Google Gemini and Vertex AI Agent Engine.",
-                "operatingSystem": "Web",
-                "featureList": ["11 Specialist AI Agents", "Live Trend Intelligence with Cited Signals", "Balanced Content Calendar", "On-brand Copy for Social, Email, Video", "Generated Creative (Images & Short-form Video)", "Brand Memory & Tone Preservation", "Compliance & Brand-safety Review", "One-click Multi-channel Publishing", "Performance Learning & Optimization", "Enterprise Tenant Isolation"],
-                "creator": {"@type": "Organization", "name": "Veehive.ai"}
-            },
-            {
-                "@type": "SoftwareApplication",
-                "position": 6,
-                "name": "HiveDocs",
-                "url": "https://veehivedocs.com",
-                "applicationCategory": "BusinessApplication",
-                "description": "AI document intelligence. Dex, the HiveDocs agent, reads operational, admin and compliance paperwork (scanned images, PDFs and printed records) with OCR and AI, tags the key fields, confidence-checks every value and makes it searchable on a web dashboard. Runs on-premise, in your cloud tenancy, or fully managed.",
-                "operatingSystem": "Web",
-                "featureList": ["Scanner & Mobile Capture", "OCR & AI Field Extraction", "Validation & Confidence Scoring", "Search, Review & Reporting Dashboard", "ERP Posting via API", "On-premise, Private Cloud or Managed"],
-                "creator": {"@type": "Organization", "name": "Veehive.ai"}
+{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Veehive Agentic Workforce",
+    "description": "Veehive's agentic workforce — seven specialized AI agents: Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, HiveDocs, and HiveCouncil.",
+    "numberOfItems": 7,
+    "itemListElement": [
+        {
+            "@type": "SoftwareApplication",
+            "position": 1,
+            "name": "Mpliphi",
+            "url": "https://mpliphi.com",
+            "applicationCategory": "BusinessApplication",
+            "description": "AI agents that handle customer conversations on WhatsApp and email, autonomously or as copilots alongside human teams. 50,000+ conversations per month in 50+ languages.",
+            "operatingSystem": "Web",
+            "featureList": [
+                "50,000+ Conversations/month",
+                "WhatsApp & Email Native",
+                "50+ Languages Support",
+                "Autonomous AI Agents",
+                "Co-pilot Mode",
+                "Sentiment Analysis"
+            ],
+            "creator": {
+                "@type": "Organization",
+                "name": "Veehive.ai"
             }
-        ]
-    }
-    </script>
+        },
+        {
+            "@type": "SoftwareApplication",
+            "position": 2,
+            "name": "HiveStudio",
+            "url": "https://veehivestudio.com",
+            "applicationCategory": "MultimediaApplication",
+            "description": "Turn documents and PDFs into branded videos with AI avatars and voiceover. Built for training, marketing, and customer education. 30+ languages.",
+            "operatingSystem": "Web",
+            "featureList": [
+                "Document to Video",
+                "Custom AI Avatars",
+                "Voiceover Generation",
+                "30+ Languages",
+                "Branded Templates",
+                "Omnichannel Distribution"
+            ],
+            "creator": {
+                "@type": "Organization",
+                "name": "Veehive.ai"
+            }
+        },
+        {
+            "@type": "SoftwareApplication",
+            "position": 3,
+            "name": "SnapaPro",
+            "url": "https://snapapro.com",
+            "applicationCategory": "BusinessApplication",
+            "description": "AI project management run by Taj, a project-manager agent that plans, tracks and follows up across every project. Natural-language task creation, capacity planning, and dashboards.",
+            "operatingSystem": "Web",
+            "featureList": [
+                "Project-Manager Agent",
+                "Natural-Language Task Creation",
+                "Auto Task Extraction",
+                "Capacity Planning",
+                "Project Dashboards",
+                "Timesheets"
+            ],
+            "creator": {
+                "@type": "Organization",
+                "name": "Veehive.ai"
+            }
+        },
+        {
+            "@type": "SoftwareApplication",
+            "position": 4,
+            "name": "HiveLink",
+            "url": "https://veehivelink.com",
+            "applicationCategory": "BusinessApplication",
+            "description": "Real-time frontline engagement platform built for organizations where most of the workforce isn't behind a desk. One AI agent delivers connected, personalized updates to every worker on the device they actually carry — reliably, at scale, no company inbox required. White-label and on-premise ready.",
+            "operatingSystem": "Web",
+            "featureList": [
+                "Frontline & Deskless Workforce Reach",
+                "Personalized Updates per Role & Shift",
+                "Mobile-first Delivery, No Company Inbox",
+                "Channels & Conversations",
+                "Events & Calendars",
+                "Built-in CRM",
+                "AI Content Organisation & Approvals",
+                "Read Receipts & Engagement Tracking",
+                "Web Plugin & Mobile SDK",
+                "White-label & On-premise"
+            ],
+            "creator": {
+                "@type": "Organization",
+                "name": "Veehive.ai"
+            }
+        },
+        {
+            "@type": "SoftwareApplication",
+            "position": 5,
+            "name": "HiveMind",
+            "url": "https://veehivemind.com",
+            "applicationCategory": "BusinessApplication",
+            "description": "Always-on AI campaign hive. 11 specialist agents — among them trend intelligence, calendar, copy, creative, brand memory, compliance, publishing, learning and orchestration — collaborate from a single brief to launch and run marketing campaigns end-to-end. Website to first campaign in minutes. Built on Google Gemini and Vertex AI Agent Engine.",
+            "operatingSystem": "Web",
+            "featureList": [
+                "11 Specialist AI Agents",
+                "Live Trend Intelligence with Cited Signals",
+                "Balanced Content Calendar",
+                "On-brand Copy for Social, Email, Video",
+                "Generated Creative (Images & Short-form Video)",
+                "Brand Memory & Tone Preservation",
+                "Compliance & Brand-safety Review",
+                "One-click Multi-channel Publishing",
+                "Performance Learning & Optimization",
+                "Enterprise Tenant Isolation"
+            ],
+            "creator": {
+                "@type": "Organization",
+                "name": "Veehive.ai"
+            }
+        },
+        {
+            "@type": "SoftwareApplication",
+            "position": 6,
+            "name": "HiveDocs",
+            "url": "https://veehivedocs.com",
+            "applicationCategory": "BusinessApplication",
+            "description": "AI document intelligence. Dex, the HiveDocs agent, reads operational, admin and compliance paperwork (scanned images, PDFs and printed records) with OCR and AI, tags the key fields, confidence-checks every value and makes it searchable on a web dashboard. Runs on-premise, in your cloud tenancy, or fully managed.",
+            "operatingSystem": "Web",
+            "featureList": [
+                "Scanner & Mobile Capture",
+                "OCR & AI Field Extraction",
+                "Validation & Confidence Scoring",
+                "Search, Review & Reporting Dashboard",
+                "ERP Posting via API",
+                "On-premise, Private Cloud or Managed"
+            ],
+            "creator": {
+                "@type": "Organization",
+                "name": "Veehive.ai"
+            }
+        },
+        {
+            "@type": "SoftwareApplication",
+            "position": 7,
+            "name": "HiveCouncil",
+            "url": "https://veehivecouncil.com",
+            "description": "Build digital twins from conversations and documents, then invite them to debate a decision in a private workspace.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "featureList": [
+                "Digital twins",
+                "Composite personas",
+                "AI debates",
+                "Decision briefs"
+            ],
+            "creator": {
+                "@type": "Organization",
+                "name": "Veehive.ai"
+            }
+        }
+    ]
+}
+</script>
 
     <!-- Structured Data - BreadcrumbList -->
     <script type="application/ld+json">
@@ -276,7 +365,7 @@
         "name": "Veehive.ai",
         "alternateName": "Veehive",
         "url": "https://veehive.ai",
-        "description": "Veehive.ai delivers ready-to-deploy AI products from Dubai — specialized AI agents: Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, and HiveDocs.",
+        "description": "Veehive.ai delivers ready-to-deploy AI products from Dubai — specialized AI agents: Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, HiveDocs, and HiveCouncil.",
         "publisher": {
             "@type": "Organization",
             "name": "Veehive.ai",
@@ -292,77 +381,84 @@
 
     <!-- Structured Data - SiteNavigationElement -->
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": "Site Navigation",
-        "itemListElement": [
-            {
-                "@type": "SiteNavigationElement",
-                "position": 1,
-                "name": "Mpliphi",
-                "description": "AI agents for customer conversations on WhatsApp and email",
-                "url": "https://mpliphi.com"
-            },
-            {
-                "@type": "SiteNavigationElement",
-                "position": 2,
-                "name": "HiveStudio",
-                "description": "Turn documents into branded videos with AI avatars",
-                "url": "https://veehivestudio.com"
-            },
-            {
-                "@type": "SiteNavigationElement",
-                "position": 3,
-                "name": "SnapaPro",
-                "description": "AI project management run by Taj, with natural-language tasks",
-                "url": "https://snapapro.com"
-            },
-            {
-                "@type": "SiteNavigationElement",
-                "position": 4,
-                "name": "HiveLink",
-                "description": "Real-time frontline engagement platform — connected, personalized updates for every deskless worker",
-                "url": "https://veehivelink.com"
-            },
-            {
-                "@type": "SiteNavigationElement",
-                "position": 5,
-                "name": "HiveMind",
-                "description": "Always-on AI campaign hive — 11 specialist agents collaborate to launch and run marketing campaigns end-to-end",
-                "url": "https://veehivemind.com"
-            },
-            {
-                "@type": "SiteNavigationElement",
-                "position": 6,
-                "name": "HiveDocs",
-                "description": "AI document intelligence — scanned paperwork into clean, searchable data",
-                "url": "https://veehivedocs.com"
-            },
-            {
-                "@type": "SiteNavigationElement",
-                "position": 7,
-                "name": "Book a Demo",
-                "description": "Schedule a live demo with the Veehive team",
-                "url": "https://veehive.ai/book-a-demo"
-            },
-            {
-                "@type": "SiteNavigationElement",
-                "position": 8,
-                "name": "About Us",
-                "description": "Dubai-based applied-AI company — credentials, team, partners",
-                "url": "https://veehive.ai/about.html"
-            },
-            {
-                "@type": "SiteNavigationElement",
-                "position": 9,
-                "name": "Our Team",
-                "description": "Meet the team building Veehive's agentic workforce",
-                "url": "https://veehive.ai/team.html"
-            }
-        ]
-    }
-    </script>
+{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Site Navigation",
+    "itemListElement": [
+        {
+            "@type": "SiteNavigationElement",
+            "position": 1,
+            "name": "Mpliphi",
+            "description": "AI agents for customer conversations on WhatsApp and email",
+            "url": "https://mpliphi.com"
+        },
+        {
+            "@type": "SiteNavigationElement",
+            "position": 2,
+            "name": "HiveStudio",
+            "description": "Turn documents into branded videos with AI avatars",
+            "url": "https://veehivestudio.com"
+        },
+        {
+            "@type": "SiteNavigationElement",
+            "position": 3,
+            "name": "SnapaPro",
+            "description": "AI project management run by Taj, with natural-language tasks",
+            "url": "https://snapapro.com"
+        },
+        {
+            "@type": "SiteNavigationElement",
+            "position": 4,
+            "name": "HiveLink",
+            "description": "Real-time frontline engagement platform — connected, personalized updates for every deskless worker",
+            "url": "https://veehivelink.com"
+        },
+        {
+            "@type": "SiteNavigationElement",
+            "position": 5,
+            "name": "HiveMind",
+            "description": "Always-on AI campaign hive — 11 specialist agents collaborate to launch and run marketing campaigns end-to-end",
+            "url": "https://veehivemind.com"
+        },
+        {
+            "@type": "SiteNavigationElement",
+            "position": 6,
+            "name": "HiveDocs",
+            "description": "AI document intelligence — scanned paperwork into clean, searchable data",
+            "url": "https://veehivedocs.com"
+        },
+        {
+            "@type": "SiteNavigationElement",
+            "position": 7,
+            "name": "HiveCouncil",
+            "url": "https://veehivecouncil.com",
+            "description": "Build digital twins from conversations and documents, then invite them to debate a decision in a private workspace."
+        },
+        {
+            "@type": "SiteNavigationElement",
+            "position": 8,
+            "name": "Book a Demo",
+            "description": "Schedule a live demo with the Veehive team",
+            "url": "https://veehive.ai/book-a-demo"
+        },
+        {
+            "@type": "SiteNavigationElement",
+            "position": 9,
+            "name": "About Us",
+            "description": "Dubai-based applied-AI company — credentials, team, partners",
+            "url": "https://veehive.ai/about.html"
+        },
+        {
+            "@type": "SiteNavigationElement",
+            "position": 10,
+            "name": "Our Team",
+            "description": "Meet the team building Veehive's agentic workforce",
+            "url": "https://veehive.ai/team.html"
+        }
+    ]
+}
+</script>
 
     <!-- Structured Data - FAQ for AEO -->
     <script type="application/ld+json">
@@ -384,7 +480,7 @@
                 "name": "What products does Veehive build?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Mpliphi (customer-conversation agents at mpliphi.com), HiveStudio (document-to-video AI at veehivestudio.com), SnapaPro (AI project management at snapapro.com), HiveLink (frontline engagement platform at veehivelink.com), HiveMind (always-on AI campaign hive at veehivemind.com), and HiveDocs (AI document intelligence at veehivedocs.com)."
+                    "text": "Mpliphi (customer-conversation agents at mpliphi.com), HiveStudio (document-to-video AI at veehivestudio.com), SnapaPro (AI project management at snapapro.com), HiveLink (frontline engagement platform at veehivelink.com), HiveMind (always-on AI campaign hive at veehivemind.com), HiveDocs (AI document intelligence at veehivedocs.com), and HiveCouncil (AI debate workspace at veehivecouncil.com)."
                 }
             },
             {
@@ -983,7 +1079,7 @@
            no hand-typed angles, and the wires are a single SVG in units where
            100 = R, with non-scaling strokes, so no pixel is tuned twice.
 
-           The seven cells span 280deg, not the full circle: the 80deg wedge
+           The eight cells span 280deg, not the full circle: the 80deg wedge
            left open at the bottom is where Kel's own label lives. The wedge
            is angular, so it stays clear at every size. */
         .wf-orbit { display: flex; justify-content: center; container-type: inline-size; }
@@ -1000,7 +1096,7 @@
             --hub: calc(var(--R) * 0.44);     /* hub cell ø */
             --badge: calc(var(--R) * 0.34);   /* node cell ø */
             --node-w: calc(var(--R) * 0.64);
-            --step: 46.667deg;                /* 280deg over six gaps */
+            --step: 40deg;                /* 280deg over seven gaps */
             --over: 108px;                    /* how far a label hangs past its bee, clear of the ring */
             /* Nothing sits in the open wedge, so the ring needs less room
                below its centre than above it: the centre is placed, not
@@ -2432,6 +2528,11 @@
 
         .agent-team__role{color:var(--vh-color-text-muted);font-weight:400;}
         .agent-team__more{font-size:12px;color:var(--vh-color-text-muted);padding-left:2px;}
+        .card-glow-council{--council:#fb9667}
+    html.light .card-glow-council{--council:#c2410c}
+    .card-glow-council:hover{box-shadow:0 0 40px -12px rgba(194,65,12,.3)}
+    .card-glow-council::before{background:linear-gradient(135deg,rgba(194,65,12,.42),transparent 60%)}
+    .wf-council .workforce-badge__inner img{width:68%;height:68%;object-fit:contain;position:static;transform:none}
     </style>
 </head>
 <body class="min-h-screen overflow-x-hidden antialiased" style="color: var(--text);">
@@ -2500,7 +2601,7 @@
                                 <div class="vh-apps__promo">
                                     <div class="vh-apps__promo-mark"><img src="/favicon-192.png" alt="" loading="lazy" decoding="async"></div>
                                     <p class="vh-apps__promo-title">Introducing Veehive Agentic Apps</p>
-                                    <p class="vh-apps__promo-body">Six agentic apps, one workforce. Each one goes deep on a single business function, shaped around how your business already runs.</p>
+                                    <p class="vh-apps__promo-body">Seven agentic apps, one workforce. Each one goes deep on a single business function, shaped around how your business already runs.</p>
                                     <a class="vh-apps__promo-cta" href="#matcher">Find your first agent <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
                                 </div>
                                 <div class="vh-apps__grid-wrap">
@@ -2514,7 +2615,8 @@
                                         <a class="vh-app" href="https://snapapro.com" target="_blank" rel="noopener noreferrer"><img class="vh-app__icon" src="/favicon-snapapro-32.png" alt="" loading="lazy" decoding="async"><span><span class="vh-app__name">SnapaPro<span class="vh-app__tag">Projects across a global team, finally on track.</span></span><span class="vh-app__desc">Your projects plan themselves, and chase the follow-ups for you.</span></span></a>
                                         <a class="vh-app" href="https://veehivelink.com" target="_blank" rel="noopener noreferrer"><img class="vh-app__icon" src="/favicon-hivelink-32.png" alt="" loading="lazy" decoding="async"><span><span class="vh-app__name">HiveLink<span class="vh-app__tag">Your frontline team, finally connected.</span></span><span class="vh-app__desc">Reach every worker on the phone in their pocket &mdash; no email needed.</span></span></a>
                                         <a class="vh-app" href="https://veehivemind.com" target="_blank" rel="noopener noreferrer"><img class="vh-app__icon" src="/favicon-mind-32.png" alt="" loading="lazy" decoding="async"><span><span class="vh-app__name">HiveMind<span class="vh-app__tag">Launch campaigns like a team of fifty.</span></span><span class="vh-app__desc">Describe the campaign you want. Come back to it built.</span></span></a>
-                                        <a class="vh-app" href="https://veehivedocs.com" target="_blank" rel="noopener noreferrer"><img class="vh-app__icon" src="/favicon-hivedocs-32.png" alt="" loading="lazy" decoding="async"><span><span class="vh-app__name">HiveDocs<span class="vh-app__tag">Your paperwork, finally searchable.</span></span><span class="vh-app__desc">Scan any document. Get clean, searchable data back.</span></span></a><a class="vh-app vh-app--more" href="/agentic-apps.html"><span class="vh-app__icon vh-app__icon--more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span><span><span class="vh-app__name">More<span class="vh-app__tag">The Agentic Apps&trade; store</span></span><span class="vh-app__desc">Every agent we run, and every one Labs is building.</span></span></a>
+                                        <a class="vh-app" href="https://veehivedocs.com" target="_blank" rel="noopener noreferrer"><img class="vh-app__icon" src="/favicon-hivedocs-32.png" alt="" loading="lazy" decoding="async"><span><span class="vh-app__name">HiveDocs<span class="vh-app__tag">Your paperwork, finally searchable.</span></span><span class="vh-app__desc">Scan any document. Get clean, searchable data back.</span></span></a>
+                                        <a class="vh-app" href="https://veehivecouncil.com" target="_blank" rel="noopener noreferrer"><img class="vh-app__icon" src="/favicon-hivecouncil-32.png" alt="" loading="lazy" decoding="async"><span><span class="vh-app__name">HiveCouncil<span class="vh-app__tag">Hear the debate before the meeting.</span></span><span class="vh-app__desc">Test a decision with digital twins and personas.</span></span></a><a class="vh-app vh-app--more" href="/agentic-apps.html"><span class="vh-app__icon vh-app__icon--more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span><span><span class="vh-app__name">More<span class="vh-app__tag">The Agentic Apps&trade; store</span></span><span class="vh-app__desc">Every agent we run, and every one Labs is building.</span></span></a>
                                     </div>
                                 </div>
                             </div>
@@ -2551,6 +2653,7 @@
                 <a href="https://veehivelink.com" target="_blank" rel="noopener noreferrer" class="py-2.5 text-[14px]" style="color: var(--text-secondary);"><img src="/favicon-hivelink-32.png" alt="" class="nav-favicon-mobile" loading="lazy" decoding="async">HiveLink</a>
                 <a href="https://veehivemind.com" target="_blank" rel="noopener noreferrer" class="py-2.5 text-[14px]" style="color: var(--text-secondary);"><img src="/favicon-mind-32.png" alt="" class="nav-favicon-mobile" loading="lazy" decoding="async">HiveMind</a>
                 <a href="https://veehivedocs.com" target="_blank" rel="noopener noreferrer" class="py-2.5 text-[14px]" style="color: var(--text-secondary);"><img src="/favicon-hivedocs-32.png" alt="" class="nav-favicon-mobile" loading="lazy" decoding="async">HiveDocs</a>
+                <a href="https://veehivecouncil.com" target="_blank" rel="noopener noreferrer" class="py-2.5 text-[14px]" style="color: var(--text-secondary);"><img src="/favicon-hivecouncil-32.png" alt="" class="nav-favicon-mobile" loading="lazy" decoding="async">HiveCouncil</a>
                 <p class="vh-mobilemenu__label">Explore</p>
                 <a href="#matcher" class="py-2.5 text-[14px]" style="color: var(--text-secondary);">Find your agent</a>
                 <a href="#hivefront" class="py-2.5 text-[14px]" style="color: var(--text-secondary);">Harness</a>
@@ -2594,7 +2697,7 @@
 
                 <!-- Subheading -->
                 <p class="animate-fade-up delay-200 hero-sub mt-8 mx-auto text-lg max-w-2xl font-light" style="color: var(--text-secondary); line-height: 1.75;">
-                    Meet your hive. Six agentic apps &mdash; for <strong class="text-white/80 font-medium">support</strong>, <strong class="text-white/80 font-medium">content</strong>, <strong class="text-white/80 font-medium">projects</strong>, <strong class="text-white/80 font-medium">frontline</strong>, <strong class="text-white/80 font-medium">campaigns</strong>, and <strong class="text-white/80 font-medium">documents</strong> &mdash; each one shaped around how your business already runs. Deploy one, or put the whole hive to work.
+                    Meet your hive. Seven agentic apps &mdash; for <strong class="text-white/80 font-medium">support</strong>, <strong class="text-white/80 font-medium">content</strong>, <strong class="text-white/80 font-medium">projects</strong>, <strong class="text-white/80 font-medium">frontline</strong>, <strong class="text-white/80 font-medium">campaigns</strong>, <strong class="text-white/80 font-medium">documents</strong>, and <strong class="text-white/80 font-medium">decisions</strong> &mdash; each one shaped around how your business already runs. Deploy one, or put the whole hive to work.
                 </p>
 
                 <!-- Hero trust bar — Dubai AI Seal + F6S ranking as inline chips -->
@@ -2653,6 +2756,7 @@
                             <a class="vh-app" href="https://snapapro.com" target="_blank" rel="noopener noreferrer"><img class="vh-app__icon" src="/favicon-snapapro-32.png" alt="" loading="lazy" decoding="async"><span><span class="vh-app__name">SnapaPro<span class="vh-app__tag">Projects, finally on track.</span></span><span class="vh-app__desc">Your projects plan themselves, and chase the follow-ups for you.</span></span></a>
                             <a class="vh-app" href="https://veehivemind.com" target="_blank" rel="noopener noreferrer"><img class="vh-app__icon" src="/favicon-mind-32.png" alt="" loading="lazy" decoding="async"><span><span class="vh-app__name">HiveMind<span class="vh-app__tag">Launch campaigns like a team of fifty.</span></span><span class="vh-app__desc">Describe the campaign you want. Come back to it built.</span></span></a>
                             <a class="vh-app" href="https://veehivedocs.com" target="_blank" rel="noopener noreferrer"><img class="vh-app__icon" src="/favicon-hivedocs-32.png" alt="" loading="lazy" decoding="async"><span><span class="vh-app__name">HiveDocs<span class="vh-app__tag">Your paperwork, finally searchable.</span></span><span class="vh-app__desc">Scan any document. Get clean, searchable data back.</span></span></a>
+                            <a class="vh-app" href="https://veehivecouncil.com" target="_blank" rel="noopener noreferrer"><img class="vh-app__icon" src="/favicon-hivecouncil-32.png" alt="" loading="lazy" decoding="async"><span><span class="vh-app__name">HiveCouncil<span class="vh-app__tag">Hear the debate before the meeting.</span></span><span class="vh-app__desc">Test a decision with digital twins and personas.</span></span></a>
                         </div>
                         <a class="vh-apps__grid-foot" href="/agentic-apps.html">Explore all products <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
                     </div>
@@ -2721,7 +2825,11 @@
                     <span class="block text-[12px] font-semibold uppercase tracking-[0.15em] mb-2" style="color:#0D9488">Documents &amp; back office</span>
                     <span class="block text-[17px] font-semibold text-white/85 leading-snug">&ldquo;We still re-key paperwork by hand.&rdquo;</span>
                 </button>
-                <button type="button" aria-pressed="false" class="problem-card trust-card card-glow card-glow-distributor rounded-xl p-6 text-left transition-all problem-card--wide" data-product="veehive-link">
+                <button type="button" aria-pressed="false" class="problem-card trust-card card-glow card-glow-council rounded-xl p-6 text-left transition-all" data-product="hivecouncil">
+                    <span class="block text-[12px] font-semibold uppercase tracking-[0.15em] mb-2" style="color:var(--council)">Decision support</span>
+                    <span class="block text-[17px] font-semibold text-white/85 leading-snug">&ldquo;What objections are we missing?&rdquo;</span>
+                </button>
+                <button type="button" aria-pressed="false" class="problem-card trust-card card-glow card-glow-distributor rounded-xl p-6 text-left transition-all" data-product="veehive-link">
                     <span class="block text-[12px] font-semibold uppercase tracking-[0.15em] mb-2" style="color:#2563EB">Internal comms &middot; WhatsApp</span>
                     <span class="block text-[17px] font-semibold text-white/85 leading-snug">&ldquo;Office discussions live in WhatsApp groups &mdash; nothing is on the record.&rdquo;</span>
                 </button>
@@ -3138,6 +3246,41 @@
 
     <div class="divider-gradient"></div>
 
+    <!-- HiveCouncil -->
+    <section id="hivecouncil" class="relative z-10 py-12 md:py-20 lg:py-24" style="scroll-margin-top:96px">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="reveal card-glow card-glow-council rounded-2xl p-8 md:p-12">
+                <div class="showcase-grid">
+                    <div class="showcase-copy">
+                        <img src="/favicon-hivecouncil-64.png" alt="HiveCouncil" class="w-12 h-12 rounded-xl mb-5" loading="lazy" decoding="async">
+                        <p class="text-[12px] font-semibold uppercase tracking-[0.15em] mb-3" style="color:var(--council)">AI debate workspace</p>
+                        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-5">HiveCouncil</h2>
+                        <p class="prod-hero">Hear the debate before the meeting.</p>
+                        <span class="prod-tagline">One question. Different points of view.</span>
+                        <p class="text-[16px] md:text-[17px] text-white/60 leading-relaxed mb-8">Turn meeting transcripts, posts and documents into digital twins. Combine them into personas, ask a question and see where they disagree. Review the evidence behind each simulated perspective and decide what to test next.</p>
+                        <div class="agent-team"><span class="agent-team__label">Your private council</span>
+                        <div class="agent-team__row"><span class="agent-team__member"><svg class="agent-team__ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-users"/></svg>Digital twins</span><span class="agent-team__member"><svg class="agent-team__ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-target"/></svg>Personas</span><span class="agent-team__member"><svg class="agent-team__ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-doc"/></svg>Decision brief</span></div></div>
+                        <a href="https://veehivecouncil.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[14px] font-semibold" style="color:var(--council)">Explore HiveCouncil <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                    <div class="showcase-demo">
+                      <div class="agent-demo" data-product="hivecouncil">
+                        <span class="agent-live">HiveCouncil &middot; Sample debate</span>
+                        <div class="agent-prompt"><span class="agent-prompt-icon">U</span><span class="agent-prompt-text">Should we offer banks a <strong>free 90-day pilot</strong>?</span></div>
+                        <div class="agent-steps">
+                          <div class="agent-step is-done"><span class="agent-step-mark">1</span>Sales lead &middot; A pilot could get us a sponsor.</div>
+                          <div class="agent-step is-done"><span class="agent-step-mark">2</span>Finance lead &middot; Who pays for integration?</div>
+                          <div class="agent-step is-done"><span class="agent-step-mark">3</span>Product lead &middot; Can we test one workflow in 30 days?</div>
+                        </div>
+                        <div class="agent-result"><span class="agent-result-tag">Decision brief</span>Start with one workflow. Agree on a sponsor, a success metric and a decision date first.</div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-gradient"></div>
+
     <!-- ═══════════════════════════════════════ -->
     <!-- MEET THE AGENTIC WORKFORCE -->
     <!-- ═══════════════════════════════════════ -->
@@ -3146,7 +3289,7 @@
             <div class="reveal text-center mb-6">
                 <p class="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#3B5BFF]/70 mb-3">The Team</p>
                 <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Meet the <span class="font-display italic text-gradient">Agentic Workforce.</span></h2>
-                <p class="mt-4 text-base text-white/45 max-w-xl mx-auto leading-relaxed">No org chart, no boss agent. Kel sits in the middle as the connector &mdash; six specialist agents and the apps you already run all plug into the same hive.</p>
+                <p class="mt-4 text-base text-white/45 max-w-xl mx-auto leading-relaxed">No org chart, no boss agent. Kel sits in the middle as the connector &mdash; seven agentic apps and the tools you already run all plug into the same hive.</p>
             </div>
 
             <div class="reveal wf-orbit">
@@ -3224,7 +3367,15 @@
                         </a>
                     </div>
 
-                    <div class="wf-node wf-node--up" style="--i:4;--draw:0.62s">
+                    <div class="wf-node wf-node--up wf-council" style="--i:4;--draw:0.59s">
+                        <a class="workforce-card" href="https://veehivecouncil.com" target="_blank" rel="noopener noreferrer" style="--wf:#C2410C" aria-label="HiveCouncil AI debate workspace">
+                            <div class="workforce-badge"><div class="workforce-badge__inner"><img src="/favicon-hivecouncil-64.png" width="64" height="64" alt="" loading="lazy"></div></div>
+                            <div class="workforce-name">Council</div>
+                            <div class="workforce-product">HiveCouncil</div>
+                            <div class="workforce-role">AI debates</div>
+                        </a>
+                    </div>
+                    <div class="wf-node wf-node--up" style="--i:5;--draw:0.62s">
                         <a class="workforce-card" href="https://mpliphi.com" target="_blank" rel="noopener noreferrer" style="--wf:#2C573E">
                             <div class="workforce-badge">
                                 <div class="workforce-badge__inner">
@@ -3237,7 +3388,7 @@
                         </a>
                     </div>
 
-                    <div class="wf-node" style="--i:5;--draw:0.68s">
+                    <div class="wf-node" style="--i:6;--draw:0.68s">
                         <a class="workforce-card" href="https://veehivestudio.com" target="_blank" rel="noopener noreferrer" style="--wf:#7C3AED">
                             <div class="workforce-badge">
                                 <div class="workforce-badge__inner">
@@ -3250,7 +3401,7 @@
                         </a>
                     </div>
 
-                    <div class="wf-node" style="--i:6;--draw:0.74s">
+                    <div class="wf-node" style="--i:7;--draw:0.74s">
                         <a class="workforce-card" href="https://snapapro.com" target="_blank" rel="noopener noreferrer" style="--wf:#DC2626">
                             <div class="workforce-badge">
                                 <div class="workforce-badge__inner">
@@ -3669,7 +3820,7 @@
                     <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white/30 mb-6">Built for Enterprise.</h2>
                     <p class="text-[15px] text-white/45 leading-relaxed mb-8">
                         Veehive builds the agentic workforce for organizations in the Middle East and beyond.
-                        Specialized AI agents &mdash; Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, and HiveDocs &mdash;
+                        Specialized AI agents &mdash; Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, HiveDocs, and HiveCouncil &mdash;
                         each go deep on one function, and coordinate as one workforce when you deploy them together.
                     </p>
                     <div class="flex flex-wrap gap-6">
@@ -3809,7 +3960,7 @@
                         <svg class="w-4 h-4 text-white/30 shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </button>
                     <div class="max-h-0 overflow-hidden transition-all duration-300">
-                        <div class="px-6 pb-5 text-[14px] text-white/45 leading-relaxed"><strong class="text-white/60"><a href="https://mpliphi.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">Mpliphi</a></strong> (customer-conversation agents), <strong class="text-white/60"><a href="https://veehivestudio.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">HiveStudio</a></strong> (document-to-video AI), <strong class="text-white/60"><a href="https://snapapro.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">SnapaPro</a></strong> (AI project management), <strong class="text-white/60"><a href="https://veehivelink.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">HiveLink</a></strong> (frontline comms + engagement), <strong class="text-white/60"><a href="https://veehivemind.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">HiveMind</a></strong> (multi-agent campaign execution), and <strong class="text-white/60"><a href="https://veehivedocs.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">HiveDocs</a></strong> (AI document intelligence).</div>
+                        <div class="px-6 pb-5 text-[14px] text-white/45 leading-relaxed"><strong class="text-white/60"><a href="https://mpliphi.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">Mpliphi</a></strong> (customer-conversation agents), <strong class="text-white/60"><a href="https://veehivestudio.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">HiveStudio</a></strong> (document-to-video AI), <strong class="text-white/60"><a href="https://snapapro.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">SnapaPro</a></strong> (AI project management), <strong class="text-white/60"><a href="https://veehivelink.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">HiveLink</a></strong> (frontline comms + engagement), <strong class="text-white/60"><a href="https://veehivemind.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">HiveMind</a></strong> (multi-agent campaign execution), <strong class="text-white/60"><a href="https://veehivedocs.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">HiveDocs</a></strong> (AI document intelligence), and <strong class="text-white/60"><a href="https://veehivecouncil.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">HiveCouncil</a></strong> (AI debates with digital twins).</div>
                     </div>
                 </div>
                 <div class="trust-card rounded-xl overflow-hidden">
@@ -3909,7 +4060,7 @@
                     <div class="vh-footer__brand">
                         <img src="/logo-veehive-ai-white-92h.png" alt="Veehive.ai" loading="lazy" decoding="async">
                     </div>
-                    <p class="vh-footer__tagline">Your agentic workforce, built in Dubai. Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, HiveDocs &mdash; one company.</p>
+                    <p class="vh-footer__tagline">Your agentic workforce, built in Dubai. Mpliphi, HiveStudio, SnapaPro, HiveLink, HiveMind, HiveDocs, HiveCouncil &mdash; one company.</p>
                     <div class="vh-footer__social">
                     <a href="https://linkedin.com/company/letsveehive" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
                     <a href="https://twitter.com/letsveehive" target="_blank" rel="noopener noreferrer" aria-label="X/Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
@@ -3929,6 +4080,7 @@
                     <a href="https://veehivelink.com" target="_blank" rel="noopener noreferrer"><img src="/favicon-hivelink-32.png" alt="" loading="lazy" decoding="async">HiveLink</a>
                     <a href="https://veehivemind.com" target="_blank" rel="noopener noreferrer"><img src="/favicon-mind-32.png" alt="" loading="lazy" decoding="async">HiveMind</a>
                     <a href="https://veehivedocs.com" target="_blank" rel="noopener noreferrer"><img src="/favicon-hivedocs-32.png" alt="" loading="lazy" decoding="async">HiveDocs</a>
+                    <a href="https://veehivecouncil.com" target="_blank" rel="noopener noreferrer"><img src="/favicon-hivecouncil-32.png" alt="" loading="lazy" decoding="async">HiveCouncil</a>
                     <a href="/#hivefront"><img src="/favicon-hivefront-32.png" alt="" loading="lazy" decoding="async">HiveFront</a>
                 </div>
 
@@ -4018,16 +4170,16 @@
             const nodes = stage.querySelectorAll('.wf-node .workforce-badge');
             const svg = stage.querySelector('.wf-wires');
             const ring = stage.querySelector('.wf-ring');
-            if (!hub || nodes.length < 7 || !svg || !ring) return;
+            if (!hub || nodes.length < 8 || !svg || !ring) return;
             const center = (el) => {
                 const r = el.getBoundingClientRect();
                 return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
             };
             const origin = center(hub);
-            const top = center(nodes[3]);  // "Your apps" — straight above the hub
+            const top = center(nodes[3]);  // "Your apps" — 20 degrees left of the top
             const ak = center(nodes[0]);
-            const taj = center(nodes[6]);
-            const R = origin.y - top.y;
+            const taj = center(nodes[7]);
+            const R = (origin.y - top.y) / Math.cos(20 * Math.PI / 180);
             const deg = Math.PI / 180, a0 = 130 * deg, a6 = 50 * deg;
             const Rx = ((ak.x - origin.x) / Math.cos(a0) + (taj.x - origin.x) / Math.cos(a6)) / 2;
             if (!(R > 1) || !(Rx > 1)) return;
@@ -4066,6 +4218,7 @@
       'snapapro':      { name: 'SnapaPro',        color: '#DC2626', pitch: 'Projects across a global team, finally on track. Real-time agent orchestration that plans, tracks, and follows up across every project \u2014 Taj plans, tracks and follows up \u2014 giving you full visibility without the manual chasing.', url: 'https://snapapro.com' },
       'veehive-link':  { name: 'HiveLink',        color: '#2563EB', pitch: 'Your frontline team, finally connected. HiveLink is the real-time engagement platform built for organizations where most of the workforce isn\u2019t behind a desk \u2014 one AI agent delivers connected, personalized updates to every worker on the device they actually carry, reliably and at scale, with no company inbox required.', url: 'https://veehivelink.com' },
       'mind':          { name: 'HiveMind',    color: '#ffb020', pitch: 'Launch campaigns like a team of fifty. HiveMind is an always-on hive of 11 specialist AI agents — among them trend intelligence, calendar, copy, creative, brand memory, compliance, publishing and learning — all collaborating from a single brief. Website to first campaign in minutes.', url: 'https://veehivemind.com' },
+      'hivecouncil': { name: 'HiveCouncil', color: document.documentElement.classList.contains('light') ? '#C2410C' : '#FB9667', pitch: 'Hear the debate before the meeting. Build a private council from transcripts and documents, then test your proposal against different perspectives.', url: 'https://veehivecouncil.com' },
       'hivedocs':      { name: 'HiveDocs',        color: '#0D9488', pitch: 'Your paperwork, finally searchable. HiveDocs reads scanned images, PDFs and printed records with OCR and AI, tags the key fields, confidence-checks every value and makes it all searchable on one dashboard \u2014 on your premises, in your cloud tenancy, or fully managed by us.', url: 'https://veehivedocs.com' }
     };
     var grid = document.getElementById('problem-matcher-grid');
@@ -4201,6 +4354,7 @@
                 { name: 'HiveLink',       icon: '/favicon-hivelink-32.png' },
                 { name: 'HiveMind',   icon: '/favicon-mind-32.png' },
                 { name: 'HiveDocs',   icon: '/favicon-hivedocs-32.png' },
+                { name: 'HiveCouncil',   icon: '/favicon-hivecouncil-32.png' },
                 { name: 'HiveFront',  icon: '/favicon-hivefront-32.png' }
             ];
             /* Built twice so the -50% keyframe loops seamlessly. */

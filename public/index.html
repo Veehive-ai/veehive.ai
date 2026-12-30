@@ -1086,10 +1086,31 @@
         .wf-orbit__stage{--c-mpliphi:#7FC79A;--c-hivestudio:#BB9BFF;--c-snapapro:#FF858B;--c-hivelink:#78ADFF;--c-hivemind:#FFD276;--c-hivedocs:#70D8CF;--c-hivecouncil:#FFA16D;--c-hivefront:#FF9ECB;--c-apps:#9AA8FF;}
         html.light .wf-orbit__stage{--c-mpliphi:#2C573E;--c-hivestudio:#7C3AED;--c-snapapro:#DC2626;--c-hivelink:#2563EB;--c-hivemind:#C57F00;--c-hivedocs:#0D9488;--c-hivecouncil:#C2410C;--c-hivefront:#EC4899;--c-apps:#4F46E5;}
         .wf--mpliphi{--wf:var(--c-mpliphi)} .wf--hivestudio{--wf:var(--c-hivestudio)} .wf--snapapro{--wf:var(--c-snapapro)} .wf--hivelink{--wf:var(--c-hivelink)} .wf--hivemind{--wf:var(--c-hivemind)} .wf--hivedocs{--wf:var(--c-hivedocs)} .wf--hivecouncil{--wf:var(--c-hivecouncil)} .wf--hivefront{--wf:var(--c-hivefront)} .wf--apps{--wf:var(--c-apps)}
-        .wf-wires .s0{stop-color:var(--c-hivefront)}
+        .wf-wires .s0,.wf-curves .s0{stop-color:var(--c-hivefront)}
         .wf-spoke.wfs0{stroke:url(#wfg0)} .wf-spoke.wfs1{stroke:url(#wfg1)} .wf-spoke.wfs2{stroke:url(#wfg2)} .wf-spoke.wfs3{stroke:url(#wfg3)} .wf-spoke.wfs4{stroke:url(#wfg4)} .wf-spoke.wfs5{stroke:url(#wfg5)} .wf-spoke.wfs6{stroke:url(#wfg6)} .wf-spoke.wfs7{stroke:url(#wfg7)}
-        .wf-wires .e0{stop-color:var(--c-hivelink)} .wf-wires .e1{stop-color:var(--c-hivemind)} .wf-wires .e2{stop-color:var(--c-hivedocs)} .wf-wires .e3{stop-color:var(--c-apps)} .wf-wires .e4{stop-color:var(--c-mpliphi)} .wf-wires .e5{stop-color:var(--c-hivestudio)} .wf-wires .e6{stop-color:var(--c-snapapro)} .wf-wires .e7{stop-color:var(--c-hivecouncil)}
+        .wf-wires .e0,.wf-curves .e0{stop-color:var(--c-hivelink)} .wf-wires .e1,.wf-curves .e1{stop-color:var(--c-hivemind)} .wf-wires .e2,.wf-curves .e2{stop-color:var(--c-hivedocs)} .wf-wires .e3,.wf-curves .e3{stop-color:var(--c-apps)} .wf-wires .e4,.wf-curves .e4{stop-color:var(--c-mpliphi)} .wf-wires .e5,.wf-curves .e5{stop-color:var(--c-hivestudio)} .wf-wires .e6,.wf-curves .e6{stop-color:var(--c-snapapro)} .wf-wires .e7,.wf-curves .e7{stop-color:var(--c-hivecouncil)}
         /* Hovering one node dims the rest, so the ring explains itself. */
+        /* The routes are drawn in real pixels by the script below, because
+           .wf-wires is stretched (preserveAspectRatio="none") and a curve or a
+           round packet would be squashed with it. This overlay sits on the same
+           box but keeps 1 unit = 1px, so curves and packets hold their shape. */
+        .wf-curves{
+            position:absolute; left:50%; top:var(--cy);
+            width:calc(2 * var(--Rx)); height:calc(2 * var(--R));
+            transform:translate(-50%,-50%); overflow:visible; pointer-events:none;
+        }
+        .wf-route{fill:none;stroke-width:1.9;stroke-opacity:.55;stroke-linecap:round;
+                  opacity:0;transition:opacity .5s ease var(--draw)}
+        .wf-orbit.visible .wf-route{opacity:1}
+        .wf-packet{fill:none;stroke-width:3.4;stroke-linecap:round;
+                   stroke-dasharray:18 99999;opacity:0}
+        .wf-orbit.visible .wf-packet{opacity:.95;animation:wf-run var(--dur) linear infinite var(--delay)}
+        @keyframes wf-run{from{stroke-dashoffset:18}to{stroke-dashoffset:calc(-1 * var(--L))}}
+        .wf-packet.wfp0{stroke:var(--c-hivelink)} .wf-packet.wfp1{stroke:var(--c-hivemind)} .wf-packet.wfp2{stroke:var(--c-hivedocs)} .wf-packet.wfp3{stroke:var(--c-apps)} .wf-packet.wfp4{stroke:var(--c-mpliphi)} .wf-packet.wfp5{stroke:var(--c-hivestudio)} .wf-packet.wfp6{stroke:var(--c-snapapro)} .wf-packet.wfp7{stroke:var(--c-hivecouncil)}
+        /* Straight fallback until the script has measured; also the no-JS state. */
+        .wf-orbit__stage[data-curved] .wf-spoke,
+        .wf-orbit__stage[data-curved] .wf-pulse{display:none}
+        @media (prefers-reduced-motion: reduce){.wf-packet{display:none}}
         .wf-orbit__stage:hover .wf-node:not(:hover){opacity:.45}
         .wf-orbit__stage .wf-node{transition:opacity .35s ease}
         @media (prefers-reduced-motion: reduce){
@@ -3220,6 +3241,7 @@
 
             <div class="reveal wf-orbit">
                 <div class="wf-orbit__stage">
+                    <svg class="wf-curves" aria-hidden="true" focusable="false"><defs><linearGradient id="wfc0" gradientUnits="userSpaceOnUse"><stop class="s0" stop-opacity=".5"/><stop offset="1" class="e0"/></linearGradient><linearGradient id="wfc1" gradientUnits="userSpaceOnUse"><stop class="s0" stop-opacity=".5"/><stop offset="1" class="e1"/></linearGradient><linearGradient id="wfc2" gradientUnits="userSpaceOnUse"><stop class="s0" stop-opacity=".5"/><stop offset="1" class="e2"/></linearGradient><linearGradient id="wfc3" gradientUnits="userSpaceOnUse"><stop class="s0" stop-opacity=".5"/><stop offset="1" class="e3"/></linearGradient><linearGradient id="wfc4" gradientUnits="userSpaceOnUse"><stop class="s0" stop-opacity=".5"/><stop offset="1" class="e4"/></linearGradient><linearGradient id="wfc5" gradientUnits="userSpaceOnUse"><stop class="s0" stop-opacity=".5"/><stop offset="1" class="e5"/></linearGradient><linearGradient id="wfc6" gradientUnits="userSpaceOnUse"><stop class="s0" stop-opacity=".5"/><stop offset="1" class="e6"/></linearGradient><linearGradient id="wfc7" gradientUnits="userSpaceOnUse"><stop class="s0" stop-opacity=".5"/><stop offset="1" class="e7"/></linearGradient></defs><path class="wf-route" stroke="url(#wfc0)" style="--draw:0.30s"/><path class="wf-packet wfp0" style="--dur:3.60s;--delay:0.00s"/><path class="wf-route" stroke="url(#wfc1)" style="--draw:0.36s"/><path class="wf-packet wfp1" style="--dur:3.81s;--delay:0.55s"/><path class="wf-route" stroke="url(#wfc2)" style="--draw:0.42s"/><path class="wf-packet wfp2" style="--dur:4.02s;--delay:1.10s"/><path class="wf-route" stroke="url(#wfc3)" style="--draw:0.48s"/><path class="wf-packet wfp3" style="--dur:4.23s;--delay:1.65s"/><path class="wf-route" stroke="url(#wfc4)" style="--draw:0.54s"/><path class="wf-packet wfp4" style="--dur:4.44s;--delay:2.20s"/><path class="wf-route" stroke="url(#wfc5)" style="--draw:0.60s"/><path class="wf-packet wfp5" style="--dur:4.65s;--delay:2.75s"/><path class="wf-route" stroke="url(#wfc6)" style="--draw:0.66s"/><path class="wf-packet wfp6" style="--dur:4.86s;--delay:3.30s"/><path class="wf-route" stroke="url(#wfc7)" style="--draw:0.72s"/><path class="wf-packet wfp7" style="--dur:5.07s;--delay:3.85s"/></svg>
                     <svg class="wf-wires" viewBox="-100 -100 200 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="wfg0" gradientUnits="userSpaceOnUse" x1="-12.2" y1="14.6" x2="-53.4" y2="63.6"><stop class="s0" stop-opacity=".55"/><stop offset="1" class="e0"/></linearGradient><linearGradient id="wfg1" gradientUnits="userSpaceOnUse" x1="-18.7" y1="3.3" x2="-81.7" y2="14.4"><stop class="s0" stop-opacity=".55"/><stop offset="1" class="e1"/></linearGradient><linearGradient id="wfg2" gradientUnits="userSpaceOnUse" x1="-16.5" y1="-9.5" x2="-71.9" y2="-41.5"><stop class="s0" stop-opacity=".55"/><stop offset="1" class="e2"/></linearGradient><linearGradient id="wfg3" gradientUnits="userSpaceOnUse" x1="-6.5" y1="-17.9" x2="-28.4" y2="-78.0"><stop class="s0" stop-opacity=".55"/><stop offset="1" class="e3"/></linearGradient><linearGradient id="wfg4" gradientUnits="userSpaceOnUse" x1="6.5" y1="-17.9" x2="28.4" y2="-78.0"><stop class="s0" stop-opacity=".55"/><stop offset="1" class="e4"/></linearGradient><linearGradient id="wfg5" gradientUnits="userSpaceOnUse" x1="16.5" y1="-9.5" x2="71.9" y2="-41.5"><stop class="s0" stop-opacity=".55"/><stop offset="1" class="e5"/></linearGradient><linearGradient id="wfg6" gradientUnits="userSpaceOnUse" x1="18.7" y1="3.3" x2="81.7" y2="14.4"><stop class="s0" stop-opacity=".55"/><stop offset="1" class="e6"/></linearGradient><linearGradient id="wfg7" gradientUnits="userSpaceOnUse" x1="12.2" y1="14.6" x2="53.4" y2="63.6"><stop class="s0" stop-opacity=".55"/><stop offset="1" class="e7"/></linearGradient></defs>
                         <circle class="wf-orbit__ring" r="100"/>
                     <line class="wf-spoke wfs0" style="--draw:0.30s" x1="-12.2" y1="14.6" x2="-53.4" y2="63.6"/>
@@ -4533,5 +4555,73 @@
 <script src="https://mpliphi.com/widget.js"
         data-product-id="262aa81c-5659-4bf5-8151-603a0362ca3e"
         data-api-key="mk_5a09aa57f32173692e15d177e36762406d18c4e1"></script>
+
+    <script>
+    /* Curved routes, measured in real pixels.
+       .wf-wires is drawn with preserveAspectRatio="none" on a stage that is
+       wider than it is tall, so anything curved inside it gets squashed. The
+       .wf-curves overlay keeps 1 unit = 1px: this reads where the hub and each
+       node actually landed, then bows a quadratic between them, alternating the
+       bow direction so neighbouring routes separate. Recomputed on resize. */
+    (function () {
+        var stage = document.querySelector('.wf-orbit__stage');
+        if (!stage) return;
+        var svg = stage.querySelector('.wf-curves');
+        var hub = stage.querySelector('.wf-orbit__hub .workforce-badge');
+        if (!svg || !hub) return;
+        var nodes = Array.prototype.slice.call(stage.querySelectorAll('.wf-node'));
+        nodes.sort(function (a, b) {
+            return parseFloat(getComputedStyle(a).getPropertyValue('--i')) -
+                   parseFloat(getComputedStyle(b).getPropertyValue('--i'));
+        });
+        var routes  = svg.querySelectorAll('.wf-route');
+        var packets = svg.querySelectorAll('.wf-packet');
+        var grads   = svg.querySelectorAll('linearGradient');
+
+        function draw() {
+            var box = svg.getBoundingClientRect();
+            if (!box.width || !box.height) return;
+            svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+            var hb = hub.getBoundingClientRect();
+            var cx = hb.left + hb.width / 2 - box.left;
+            var cy = hb.top + hb.height / 2 - box.top;
+            var rHub = hb.width / 2 + 7;
+            nodes.forEach(function (n, i) {
+                var route = routes[i], packet = packets[i], g = grads[i];
+                var badge = n.querySelector('.workforce-badge');
+                if (!route || !badge) return;
+                var nb = badge.getBoundingClientRect();
+                var x = nb.left + nb.width / 2 - box.left;
+                var y = nb.top + nb.height / 2 - box.top;
+                var dx = x - cx, dy = y - cy, L = Math.hypot(dx, dy);
+                if (!L) return;
+                var rNode = nb.width / 2 + 7;
+                var ax = cx + dx / L * rHub,  ay = cy + dy / L * rHub;
+                var ex = x  - dx / L * rNode, ey = y  - dy / L * rNode;
+                var k = (i % 2 ? -1 : 1) * Math.min(24, L * 0.09) / L;
+                var d = 'M' + ax + ' ' + ay +
+                        'Q' + ((ax + ex) / 2 - dy * k) + ' ' + ((ay + ey) / 2 + dx * k) +
+                        ' ' + ex + ' ' + ey;
+                route.setAttribute('d', d);
+                if (packet) {
+                    packet.setAttribute('d', d);
+                    /* with a unit: a unitless --L leaves the keyframe's calc() unresolved,
+                       so the dash never interpolates and the packet sits still */
+                    packet.style.setProperty('--L', packet.getTotalLength() + 'px');
+                }
+                if (g) {
+                    g.setAttribute('x1', ax); g.setAttribute('y1', ay);
+                    g.setAttribute('x2', ex); g.setAttribute('y2', ey);
+                }
+            });
+            stage.setAttribute('data-curved', '');
+        }
+
+        draw();
+        window.addEventListener('resize', draw, { passive: true });
+        window.addEventListener('load', draw);
+        if (window.ResizeObserver) new ResizeObserver(draw).observe(stage);
+    })();
+    </script>
 </body>
 </html>

@@ -1697,16 +1697,20 @@
             bottom: 24px !important; right: 24px !important;
             display: flex !important; align-items: center !important; justify-content: center !important;
         }
-        #mpliphi-widget-btn > img,
         #mpliphi-widget-btn > span:first-of-type {
             width: 26px !important; height: 26px !important;
-            object-fit: contain !important; border-radius: 0 !important;
             flex: 0 0 auto !important;
+        }
+        /* The mark is an <img> nested inside that span, not a direct child of
+           the button, so it needs a descendant selector; it carries its own
+           inline 58px/cover/999px that would otherwise burst the span. */
+        #mpliphi-widget-btn img {
+            width: 100% !important; height: 100% !important;
+            object-fit: contain !important; border-radius: 0 !important;
         }
         @media (max-width: 640px) {
             #mpliphi-widget-btn { width: 44px !important; height: 44px !important;
                                   bottom: 20px !important; right: 16px !important; }
-            #mpliphi-widget-btn > img,
             #mpliphi-widget-btn > span:first-of-type { width: 24px !important; height: 24px !important; }
         }
 

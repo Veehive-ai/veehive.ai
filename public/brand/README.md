@@ -9,10 +9,10 @@ The lines the site and card already carry, pinned so they stop drifting.
 
 - **The noun** — agentic apps. Not "AI products", not "AI agents".
 - **The line** — Power your business with bespoke agentic apps.
-- **The shape** — Six agentic apps. One harness.
-- **The paragraph** — Six agentic apps — for support, content, projects,
-  frontline, campaigns and documents — each one shaped around how your
-  business already runs. Deploy one, or put the whole hive to work.
+- **The shape** — Seven agentic apps. One harness.
+- **The paragraph** — Seven agentic apps — for support, content, projects,
+  frontline, campaigns, documents and decisions — each one shaped around how
+  your business already runs. Deploy one, or put the whole hive to work.
 
 One line per app:
 
@@ -39,11 +39,11 @@ One company, two ways to buy.
 - **Veehive.ai** — the products. Buy and deploy the agentic apps.
 - **Veehive Labs** — the services. Custom work that belongs to the client,
   and the training to run it. `veehivelabs.com`
-- **HiveFront** — the harness: one interface the six apps run on. It has a
-  mark and a colour but is not a seventh app, which is why the mark has six
-  petals and the kit has seven product marks.
-- **The six apps** — Mpliphi, SnapaPro, HiveStudio, HiveLink, HiveMind,
-  HiveDocs.
+- **HiveFront** — the harness: one interface the original six apps run on. It
+  has a mark and a colour but is not an app, which is why the mark has six
+  petals and the kit has eight product marks.
+- **The seven apps** — Mpliphi, SnapaPro, HiveStudio, HiveLink, HiveMind,
+  HiveDocs, HiveCouncil.
 
 Veehive Tech FZ-LLC is the legal entity — contracts, invoices and the
 footer, not slides or products.
@@ -107,11 +107,12 @@ Open `loaders/index.html` to see all six.
 | HiveMind | `#FFB020` |
 | HiveDocs | `#0D9488` |
 | HiveFront | `#EC4899` |
+| HiveCouncil | `#C2410C` |
 
-The six product colours sit in the mark's six petals, in a fixed
-arrangement. HiveFront is the seventh mark but not a seventh app: it is
-the harness the other six run on, so it has a colour and a mark without
-a petal. Its pink is also the logotype accent — the dot over the final
+Six of the product colours sit in the mark's six petals, in a fixed
+arrangement. Two marks carry no petal: HiveFront, the harness the
+original six run on rather than an app of its own, and HiveCouncil,
+which arrived after the mark was set. Its pink is also the logotype accent — the dot over the final
 "i" in Veehive.ai.
 
 Wordmark is `#334155` on light grounds, `#FFFFFF` on dark.
@@ -144,6 +145,7 @@ product colour — the mark carries the colour, the name stays neutral
 | HiveMind | `#FFB020` |
 | HiveDocs | `#0D9488` |
 | HiveFront | `#EC4899` |
+| HiveCouncil | `#C2410C` |
 | Veehive Labs | `#E8BB30` |
 
 Every product mark also spins, using the same loader classes — a

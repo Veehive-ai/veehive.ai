@@ -64,15 +64,18 @@ WEBP_Q = 90                # lands the sheet within a few hundred bytes of the
 # is derived, not picked: its brand hue at the mean saturation and lightness
 # of the other seven.
 FAMILY = [
-    ('mpliphi',     '#C0F0D8', '#2C573E', '#2C573E', 'mascot-mpliphi',     'bee-mpliphi'),
-    ('snapapro',    '#F09C9C', '#DC2626', '#90180C', 'mascot-snapapro',    'bee-snapapro'),
-    ('hivestudio',  '#C0A8F0', '#7C3AED', '#5B21B6', 'mascot-hivestudio',  'bee-studio'),
-    ('hivelink',    '#9CB4F0', '#2563EB', '#1D4ED8', 'mascot-hivelink',    'bee-hivelink'),
-    ('hivemind',    '#F0CC84', '#FFB020', '#7A4A00', 'mascot-hivemind',    'bee-mind'),
-    ('hivedocs',    '#84C0B4', '#0D9488', '#0F5F58', 'mascot-hivedocs',    'bee-hivedocs'),
-    ('hivefront',   '#F09CC0', '#EC4899', '#9D2A63', 'mascot-hivefront',   'bee-front'),
-    ('hivecouncil', '#EBB29B', '#C2410C', '#7C2808', 'mascot-hivecouncil', 'bee-hivecouncil'),
-    ('veehive',     None,      None,      None,      'mascot-veehive',     'bee-veehive'),
+    # key, wing pastel, accent (tips + the card's dot), stripe,
+    # kit PNG, agents PNG, agent name, product label
+    ('mpliphi',     '#C0F0D8', '#2C573E', '#2C573E', 'mascot-mpliphi',     'bee-mpliphi',     'ND',      'Mpliphi'),
+    ('snapapro',    '#F09C9C', '#DC2626', '#90180C', 'mascot-snapapro',    'bee-snapapro',    'Taj',     'SnapaPro'),
+    ('hivestudio',  '#C0A8F0', '#7C3AED', '#5B21B6', 'mascot-hivestudio',  'bee-studio',      'Chaks',   'HiveStudio'),
+    ('hivelink',    '#9CB4F0', '#2563EB', '#1D4ED8', 'mascot-hivelink',    'bee-hivelink',    'AK',      'HiveLink'),
+    ('hivemind',    '#F0CC84', '#FFB020', '#7A4A00', 'mascot-hivemind',    'bee-mind',        'Mira',    'HiveMind'),
+    ('hivedocs',    '#84C0B4', '#0D9488', '#0F5F58', 'mascot-hivedocs',    'bee-hivedocs',    'Dex',     'HiveDocs'),
+    ('hivefront',   '#F09CC0', '#EC4899', '#9D2A63', 'mascot-hivefront',   'bee-front',       'Kel',     'HiveFront'),
+    ('hivecouncil', '#EBB29B', '#C2410C', '#7C2808', 'mascot-hivecouncil', 'bee-hivecouncil', 'Council', 'HiveCouncil'),
+    # The house bee takes no tint; its card's dot is the ink grey.
+    ('veehive',     None,      '#334155', None,      'mascot-veehive',     'bee-veehive',     '\u2014', 'Veehive'),
 ]
 
 KITS = ('public/brand/index.html',
@@ -284,14 +287,18 @@ SHEET_RE = re.compile(r'(--bee-sheet:url\(")data:image/webp;base64,[A-Za-z0-9+/=
 
 
 def patch_kits(sheet_bytes, check):
-    """Embed the sheet and keep every cell position in step with its width.
+    """Embed the sheet, keep every cell position in step with the width, and
+    add the CSS rule and grid card for any bee the kit does not yet show.
 
     Cell positions are a function of how many bees there are, so adding one
     silently shifts all of them - including the two merch mockups, which
-    point at the HiveFront cell and are easy to forget."""
+    point at the HiveFront cell and are easy to forget. A new bee also
+    needs a rule and a card, and there is nothing to rewrite for one that
+    has never appeared: without the inserts below it would sit in the
+    sprite, correctly tinted, and never be drawn."""
     b64 = base64.b64encode(sheet_bytes).decode('ascii')
     n = len(FAMILY)
-    pos = {name: i * 100 / (n - 1) for i, (name, *_r) in enumerate(FAMILY)}
+    pos = {f[0]: i * 100 / (n - 1) for i, f in enumerate(FAMILY)}
     differs = []
     for rel in KITS:
         path = os.path.join(ROOT, rel)
@@ -301,11 +308,49 @@ def patch_kits(sheet_bytes, check):
         if hit != 1:
             sys.exit(f'{rel}: expected 1 --bee-sheet, found {hit}')
         text = re.sub(r'background-size:\d+% 100%', f'background-size:{n * 100}% 100%', text)
-        for name in pos:
-            text = re.sub(r'(\.bee--%s \.pic\{background-position:)[0-9.]+%%' % name,
-                          lambda m: m.group(1) + f'{pos[name]:.4f}%', text)
+
+        prev_rule = None
+        for key, _w, accent, _st, mascot, _a, person, label in FAMILY:
+            rule = f'.bee--{key} .pic{{background-position:{pos[key]:.4f}% 0}}'
+            existing = re.search(r'\.bee--%s \.pic\{background-position:[0-9.]+%% 0\}' % key, text)
+            if existing:
+                text = text[:existing.start()] + rule + text[existing.end():]
+            elif prev_rule and prev_rule in text:
+                text = text.replace(prev_rule, prev_rule + '\n' + rule, 1)
+            else:
+                sys.exit(f'{rel}: nowhere to put the rule for {key}')
+            prev_rule = rule
+
+            if f'bee bee--{key}"' not in text:
+                card = (f'<div class="bee bee--{key}"><span class="pic" role="img" '
+                        f'aria-label="{person}, the {label} bee"></span>'
+                        f'<span class="n">{person}</span><span class="p">{label}</span>'
+                        f'<span class="h"><span class="dot" style="background:{accent}"></span>'
+                        f'<button class="cp" data-copy="{accent}">{accent}</button></span>'
+                        f'<div class="dl-row" style="margin-top:2px">'
+                        f'<a class="dl" href="mascots/{mascot}.png" download>PNG</a></div></div>')
+                house = f'<div class="bee bee--{FAMILY[-1][0]}">'
+                if key == FAMILY[-1][0] or house not in text:
+                    sys.exit(f'{rel}: cannot place the card for {key}')
+                text = text.replace(house, card + house, 1)   # new products sit before the house bee
+
         text = re.sub(r'(\.wear \.art--(?:tee-mascot|hood-back)\{[^}]*background-position:)[0-9.]+%',
                       lambda m: m.group(1) + f'{pos[BUSINESS_CARD]:.4f}%', text)
+
+        # the grid reads evenly at 3 across for 9 or 12, 4 for 8 or 16
+        cols = 3 if n % 3 == 0 else 4
+        text = re.sub(r'(\.bees\{display:grid;grid-template-columns:repeat\()\d+(,1fr\))',
+                      lambda m: m.group(1) + str(cols) + m.group(2), text)
+
+        orphans = sorted(set(re.findall(r'\.bee--([a-z]+) \.pic\{', text)) - set(pos))
+        if orphans:
+            # Inserting is safe; removing is not, so this reports rather than
+            # guesses. A bee dropped from FAMILY leaves its rule and card
+            # behind, and the card would draw whatever cell now sits at its
+            # old position - a wrong bee, silently.
+            print(f'  WARNING {rel}: {", ".join(orphans)} still in the kit but '
+                  f'not in FAMILY; remove the rule and card by hand')
+
         if text != original:
             differs.append(rel)
             if not check:
@@ -327,14 +372,14 @@ def main():
     print('segments:', counts)
 
     art = {name: (lifted if wing is None else tint(lifted, seg, W, H, wing, accent, stripe))
-           for name, wing, accent, stripe, _m, _a in FAMILY}
+           for name, wing, accent, stripe, _m, _a, _p, _l in FAMILY}
 
     sheet = build_sheet(art)
     print(f'sheet: {CELL * len(FAMILY)}x{CELL}, {len(sheet)} bytes')
     changed = patch_kits(sheet, check)
 
     written = []
-    for name, _w, _ac, _st, mascot, agent in FAMILY:
+    for name, _w, _ac, _st, mascot, agent, _p, _l in FAMILY:
         im = art[name]
         for rel in (f'public/brand/mascots/{mascot}.png',
                     f'assets/brand/mascots/{mascot}.png'):
